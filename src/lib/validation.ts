@@ -87,11 +87,20 @@ export function isIsoDate(value: string): boolean {
   return date.toISOString().slice(0, 10) === value;
 }
 
+/** Дата не раньше сегодняшнего дня (бронь). */
 export function isFutureOrToday(value: string, now = new Date()): boolean {
   if (!isIsoDate(value)) return false;
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const target = new Date(`${value}T00:00:00`);
   return target.getTime() >= today.getTime();
+}
+
+/** Дата не позже сегодняшнего дня (визит в отзыве). */
+export function isPastOrToday(value: string, now = new Date()): boolean {
+  if (!isIsoDate(value)) return false;
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const target = new Date(`${value}T00:00:00`);
+  return target.getTime() <= today.getTime();
 }
 
 export function isWithinDays(value: string, days: number, now = new Date()): boolean {
@@ -215,7 +224,7 @@ export function validateReview(
 
   let visitDate = '';
   if (typeof input.visitDate === 'string' && input.visitDate !== '') {
-    if (!isIsoDate(input.visitDate) || !isFutureOrToday(input.visitDate, now)) {
+    if (!isIsoDate(input.visitDate) || !isPastOrToday(input.visitDate, now)) {
       errors.visitDate = 'Дата визита указана неверно.';
     } else {
       visitDate = input.visitDate;

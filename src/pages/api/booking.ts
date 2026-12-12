@@ -84,12 +84,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     pd_consent: true,
     consent_timestamp: new Date().toISOString(),
     privacy_version: site.privacyVersion,
-    // резерв под ЮKassa — не используется
-    payment_status: '',
-    payment_url: '',
-    yookassa_payment_id: '',
-    prepayment_amount: 0,
-    notified_telegram: false,
+    // Резерв под ЮKassa (payment_status, payment_url, yookassa_payment_id,
+    // prepayment_amount) намеренно не заполняем: правила коллекции запрещают
+    // клиенту задавать эти поля, а шлюз не подключён (AGENTS.md, п.1).
   };
 
   let recordId: string | null = null;

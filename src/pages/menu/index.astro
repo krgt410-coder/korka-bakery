@@ -13,11 +13,13 @@ const hits = items.filter((item) => item.isHit);
 >
   <header class="page-head">
     <div class="head-inner">
-      <p class="eyebrow rise">Меню · обновлено в декабре</p>
-      <h1 class="page-title rise">
-        Кухня меняется<br />
-        <em>вместе с сезоном</em>
-      </h1>
+      <div class="head-title-wrap">
+        <p class="eyebrow rise">Меню · обновлено в декабре</p>
+        <h1 class="page-title rise">
+          Кухня меняется<br />
+          <em>вместе с сезоном</em>
+        </h1>
+      </div>
       <div class="head-meta rise rise-2">
         <p>
           Всё, что ниже, готовим на месте: крупы варим, хлеб печём, зерно
@@ -75,6 +77,12 @@ const hits = items.filter((item) => item.isHit);
   .head-inner {
     display: grid;
     gap: 2rem;
+  }
+
+  .head-title-wrap {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
   }
 
   @media (min-width: 1024px) {

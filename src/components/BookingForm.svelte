@@ -49,7 +49,12 @@
       phone = digits;
       return;
     }
-    const normalized = digits.startsWith('8') ? `7${digits.slice(1)}` : digits;
+    // 10 цифр, начиная с 9, — это номер без кода страны: дописываем 7.
+    const normalized = digits.startsWith('8')
+      ? `7${digits.slice(1)}`
+      : digits.length === 10 && digits.startsWith('9')
+        ? `7${digits}`
+        : digits;
     if (normalized.length === 11) {
       phone = formatPhone(normalized);
     } else {
@@ -101,6 +106,15 @@
     ) as Record<string, string>;
 
     if (!result.ok) {
+      // Honeypot сработал (автозаполнение или бот): поле скрыто, поэтому
+      // не подсвечиваем его, а показываем нейтральное сообщение.
+      if (result.errors.honeypot) {
+        status = 'error';
+        serverMessage =
+          'Форма не отправилась. Обновите страницу и попробуйте ещё раз — или позвоните нам.';
+        return;
+      }
+
       // Фокус на первое поле с ошибкой
       const firstField = Object.keys(result.errors)[0];
       if (firstField) {
