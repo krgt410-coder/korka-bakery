@@ -1,0 +1,25 @@
+# зависимости и сборка
+node_modules/
+dist/
+.astro/
+.vite/
+
+# секреты
+.env
+.env.*
+!.env.example
+
+# PocketBase: бинарник и база
+pocketbase/pb_data/
+pocketbase/pb_migrations/
+pocketbase/pocketbase.exe
+pocketbase/pocketbase
+
+# системное
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# артефакты проверки в браузере
+.playwright-mcp/
