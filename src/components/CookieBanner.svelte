@@ -1,47 +1,36 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-
-  const STORAGE_KEY = 'pd_cookie_choice';
+  import {
+    announceConsent,
+    hasCookieChoice,
+    saveCookieChoice,
+  } from '../lib/consent';
 
   let visible = $state(false);
-  let mounted = $state(false);
 
   onMount(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (!stored) {
-        // Небольшая задержка, чтобы баннер не перекрывал первый экран сразу
-        const timer = setTimeout(() => (visible = true), 1200);
-        mounted = true;
-        return () => clearTimeout(timer);
-      }
-    } catch {
-      // приватный режим — показываем баннер без сохранения
-      visible = true;
-    }
-    return undefined;
+    // Баннер нужен только тем, кто ещё не сделал выбор.
+    if (hasCookieChoice()) return;
+
+    const timer = setTimeout(() => (visible = true), 1200);
+    return () => clearTimeout(timer);
   });
 
   function choose(choice: 'all' | 'necessary') {
-    try {
-      localStorage.setItem(STORAGE_KEY, choice);
-    } catch {
-      // игнорируем: без хранилища баннер просто закроется до перезагрузки
-    }
+    saveCookieChoice(choice);
     visible = false;
-    // «Принять» разрешает внешние виджеты (карта, отзывы) без повторного клика
-    if (choice === 'all') {
-      window.dispatchEvent(new CustomEvent('pd:cookie-accepted'));
-    }
+
+    // «Принять» разрешает внешние виджеты (карта, отзывы) без повторного клика.
+    if (choice === 'all') announceConsent();
   }
 </script>
 
-{#if mounted && visible}
-  <div class="cookie-banner" role="region" aria-label="Согласие на использование Cookie">
+{#if visible}
+  <div class="cookie-banner" role="region" aria-label="Согласие на использование файлов cookie">
     <div class="cookie-inner">
       <p class="cookie-text">
-        Используем технические cookie для работы сайта. Внешние виджеты — Яндекс.Карты и отзывы —
-        подключаются только после вашего согласия.
+        Используем технические файлы cookie для работы сайта. Внешние виджеты —
+        Яндекс.Карты и отзывы — подключаются только после вашего согласия.
         <a href="/legal/privacy" class="cookie-link">Подробнее</a>
       </p>
       <div class="cookie-actions">

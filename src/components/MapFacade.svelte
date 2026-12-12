@@ -1,5 +1,6 @@
 <script lang="ts">
   import { site } from '../lib/site';
+  import { COOKIE_EVENT, hasWidgetConsent } from '../lib/consent';
 
   interface Props {
     title?: string;
@@ -17,11 +18,17 @@
   }
 
   $effect(() => {
+    // Согласие могли дать раньше, до гидратации этого острова.
+    if (hasWidgetConsent()) {
+      loaded = true;
+      return;
+    }
+
     const handler = () => {
       loaded = true;
     };
-    window.addEventListener('pd:cookie-accepted', handler);
-    return () => window.removeEventListener('pd:cookie-accepted', handler);
+    window.addEventListener(COOKIE_EVENT, handler);
+    return () => window.removeEventListener(COOKIE_EVENT, handler);
   });
 </script>
 

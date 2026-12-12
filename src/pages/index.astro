@@ -235,7 +235,7 @@ function formatDay(iso: string | null): { day: string; month: string } {
       <a href="/reviews" class="text-link">Все отзывы</a>
     </div>
 
-    <ReviewsWidget initialReviews={reviews} compact={true} />
+    <ReviewsWidget initialReviews={reviews} compact={true} client:visible />
   </section>
 
   <!-- ═══ КАРТА-ФАСАД ═══ -->

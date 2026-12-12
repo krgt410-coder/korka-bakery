@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Review } from '../lib/content';
   import { validateReview } from '../lib/validation';
+  import { COOKIE_EVENT, hasWidgetConsent } from '../lib/consent';
 
   interface Props {
     initialReviews: Review[];
@@ -17,11 +18,16 @@
   let externalAllowed = $state(false);
 
   $effect(() => {
+    if (hasWidgetConsent()) {
+      externalAllowed = true;
+      return;
+    }
+
     const handler = () => {
       externalAllowed = true;
     };
-    window.addEventListener('pd:cookie-accepted', handler);
-    return () => window.removeEventListener('pd:cookie-accepted', handler);
+    window.addEventListener(COOKIE_EVENT, handler);
+    return () => window.removeEventListener(COOKIE_EVENT, handler);
   });
 
   const externalTabs: Record<Exclude<Tab, 'guests'>, { label: string; href: string; note: string }> = {
