@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.svelte';
+import BookingModal from '../components/BookingModal.svelte';
+import { site } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Путь к OG-изображению, если задан */
+  ogImage?: string;
+  /** noindex для служебных страниц */
+  noindex?: boolean;
+  transparentHeader?: boolean;
+  /** Дополнительный JSON-LD */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  ogImage = '/og-default.svg',
+  noindex = false,
+  transparentHeader = false,
+  jsonLd,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? `https://${site.domain}`).toString();
+const ogImageUrl = new URL(ogImage, Astro.site ?? `https://${site.domain}`).toString();
+const fullTitle = title.includes(site.name) ? title : `${title} — ${site.name}`;
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: site.name,
+  description,
+  url: canonical,
+  telephone: site.phone,
+  email: site.email,
+  servesCuisine: ['Современная европейская', 'Кофе'],
+  priceRange: '₽₽',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.actualAddress,
+    addressLocality: 'Москва',
+    addressCountry: 'RU',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.coords.lat, longitude: site.coords.lng },
+  openingHours: ['Mo-Th 08:00-22:00', 'Fr-Sa 08:00-00:00', 'Su 09:00-21:00'],
+};
+
+const ldJson = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [orgJsonLd];
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="ru_RU" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <meta name="theme-color" content="#FAF7F2" />
+
+    {ldJson.map((entry) => (
+      <script type="application/ld+json" set:html={JSON.stringify(entry)} />
+    ))}
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Перейти к содержимому</a>
+    <Header transparent={transparentHeader} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <CookieBanner client:load />
+    <BookingModal client:load />
+  </body>
+</html>

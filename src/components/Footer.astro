@@ -1,0 +1,250 @@
+---
+import { site, legalLinks } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <p class="footer-mark">{site.name}</p>
+      <p class="footer-tagline">
+        Гастропроект на Покровке. Кофе с семи утра, кухня с полудня,
+        выпечка — пока не закончится.
+      </p>
+      <button type="button" class="btn btn-primary footer-cta" data-booking-open>
+        Забронировать стол
+      </button>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Найти нас</h2>
+      <address class="footer-address">
+        {site.actualAddress}<br />
+        <a href={`tel:${site.phoneHref}`}>{site.phone}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+      <ul class="footer-social">
+        {site.socials.map((social) => (
+          <li>
+            <a href={social.href} rel="noopener noreferrer" target="_blank">{social.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Часы</h2>
+      <ul class="footer-hours">
+        {site.hours.map((row) => (
+          <li>
+            <span>{row.days}</span>
+            <span class="footer-hours-time">{row.time}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Документы</h2>
+      <ul class="footer-legal">
+        {legalLinks.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+        <li><a href="/contacts">Схема проезда и парковка</a></li>
+      </ul>
+    </div>
+  </div>
+
+  {/*
+    Реквизиты владельца — открыто, шрифтом не меньше 12 px (AGENTS.md, п.4).
+    Не прячем в модалки и аккордеоны.
+  */}
+  <div class="footer-legal-info">
+    <div class="legal-info-inner">
+      <p class="legal-line">
+        <strong>{site.legalName}</strong> · ОГРН {site.ogrn} · ИНН {site.inn} · КПП {site.kpp}
+      </p>
+      <p class="legal-line">Юридический адрес: {site.legalAddress}</p>
+      <p class="legal-line">
+        Фактический адрес: {site.actualAddress} · Телефон: {site.phone} · Email: {site.email}
+      </p>
+      <p class="legal-line legal-note">
+        Сайт использует серверы и базы данных, размещённые на территории Российской Федерации.
+        Домен {site.domain} и хостинг оформлены на {site.legalName}.
+      </p>
+    </div>
+    <p class="footer-copy">© {year} {site.legalName}. Все права защищены.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 0;
+    border-top: 1px solid var(--color-line);
+    background: var(--color-kraft);
+  }
+
+  .footer-main {
+    display: grid;
+    gap: 2.5rem;
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 3.5rem 1.25rem 2.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .footer-main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-main {
+      grid-template-columns: 1.5fr 1fr 0.9fr 1fr;
+      padding: 4.5rem 2.5rem 3rem;
+      gap: 3rem;
+    }
+  }
+
+  .footer-mark {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .footer-tagline {
+    margin-top: 0.875rem;
+    max-width: 30ch;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+
+  .footer-cta {
+    margin-top: 1.25rem;
+    font-size: 0.8125rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .footer-heading {
+    font-family: var(--font-sans);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    line-height: 1.4;
+    margin-bottom: 1rem;
+  }
+
+  .footer-address,
+  .footer-hours,
+  .footer-legal,
+  .footer-social {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--color-ink);
+    font-style: normal;
+  }
+
+  .footer-address a,
+  .footer-legal a,
+  .footer-social a {
+    color: var(--color-ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 300ms var(--ease-craft);
+  }
+
+  .footer-address a:hover,
+  .footer-legal a:hover,
+  .footer-social a:hover {
+    border-bottom-color: var(--color-terra);
+  }
+
+  .footer-social {
+    margin-top: 0.75rem;
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+  }
+
+  .footer-hours,
+  .footer-legal,
+  .footer-social {
+    list-style: none;
+  }
+
+  .footer-hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.25rem 0;
+    border-bottom: 1px dotted var(--color-line);
+  }
+
+  .footer-hours li:last-child {
+    border-bottom: 0;
+  }
+
+  .footer-hours-time {
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .footer-legal li {
+    padding: 0.1875rem 0;
+  }
+
+  .footer-legal-info {
+    border-top: 1px solid var(--color-line);
+    background: var(--color-paper);
+  }
+
+  .legal-info-inner {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 0.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .legal-info-inner {
+      padding: 1.75rem 2.5rem 0.5rem;
+    }
+  }
+
+  .legal-line {
+    font-size: 0.75rem;
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+
+  .legal-line strong {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  .legal-note {
+    margin-top: 0.375rem;
+    max-width: 80ch;
+  }
+
+  .footer-copy {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 1rem 1.25rem 1.5rem;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .footer-copy {
+      padding: 1rem 2.5rem 2rem;
+    }
+  }
+</style>

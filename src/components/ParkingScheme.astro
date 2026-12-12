@@ -1,0 +1,120 @@
+---
+/**
+ * Кастомная SVG-схема подъезда и парковки.
+ * Рисуется кодом: никаких внешних карт и лишних запросов.
+ */
+const { compact = false } = Astro.props;
+---
+
+<figure class:list={['parking', compact && 'parking-compact']}>
+  <svg
+    viewBox="0 0 720 380"
+    role="img"
+    aria-labelledby="parking-title parking-desc"
+    class="parking-art"
+  >
+    <title id="parking-title">Схема подъезда и парковки</title>
+    <desc id="parking-desc">
+      Покровка, 14, строение 1. Въезд во двор с Покровки через арку. Четыре
+      парковочных места во дворе, ещё четыре на улице после 19:00. Вход в
+      кофейню со двора, слева от арки.
+    </desc>
+
+    <rect width="720" height="380" fill="#F2ECE1" />
+
+    <!-- Улица Покровка -->
+    <rect x="0" y="36" width="720" height="86" fill="#EAE2D3" />
+    <line x1="0" y1="79" x2="720" y2="79" stroke="#C9BEA9" stroke-width="1" stroke-dasharray="10 12" />
+    <text x="24" y="26" font-family="Inter, sans-serif" font-size="11" letter-spacing="2.4" fill="#6B625B">УЛ. ПОКРОВКА</text>
+
+    <!-- Тротуар -->
+    <rect x="0" y="122" width="720" height="14" fill="#E3DACD" opacity="0.7" />
+
+    <!-- Двор -->
+    <rect x="40" y="136" width="640" height="208" fill="#FAF7F2" stroke="#E3DACD" />
+    <text x="60" y="162" font-family="Inter, sans-serif" font-size="10" letter-spacing="2" fill="#6B625B">ДВОР</text>
+
+    <!-- Арка (въезд) -->
+    <rect x="300" y="122" width="84" height="14" fill="#FAF7F2" stroke="#C85A32" stroke-width="1.4" />
+    <path d="M320 136 v-12 M364 136 v-12" stroke="#C85A32" stroke-width="1" />
+    <text x="392" y="158" font-family="Inter, sans-serif" font-size="10" fill="#C85A32">арка — въезд во двор</text>
+
+    <!-- Здание -->
+    <rect x="72" y="186" width="240" height="132" fill="#E8DECB" stroke="#D8CBB4" />
+    <text x="92" y="212" font-family="Inter, sans-serif" font-size="12" fill="#231F1D" font-weight="600">ПОЛДЕНЬ</text>
+    <text x="92" y="228" font-family="Inter, sans-serif" font-size="10" fill="#6B625B">Покровка, 14, стр. 1</text>
+    <rect x="92" y="244" width="46" height="58" fill="#FAF7F2" stroke="#C85A32" stroke-width="1.2" />
+    <text x="96" y="318" font-family="Inter, sans-serif" font-size="9" fill="#C85A32">вход</text>
+    <g fill="#D8CBB4">
+      <rect x="160" y="248" width="30" height="22" />
+      <rect x="204" y="248" width="30" height="22" />
+      <rect x="248" y="248" width="30" height="22" />
+    </g>
+
+    <!-- Парковка во дворе -->
+    <g>
+      <text x="430" y="180" font-family="Inter, sans-serif" font-size="10" letter-spacing="2" fill="#6B625B">ПАРКОВКА, 4 МЕСТА</text>
+      <g stroke="#C9BEA9" stroke-width="1" fill="#FAF7F2">
+        <rect x="430" y="192" width="52" height="80" />
+        <rect x="486" y="192" width="52" height="80" />
+        <rect x="542" y="192" width="52" height="80" />
+        <rect x="598" y="192" width="52" height="80" />
+      </g>
+      <g fill="#C9BEA9">
+        <rect x="444" y="210" width="24" height="44" rx="4" />
+        <rect x="500" y="210" width="24" height="44" rx="4" />
+        <rect x="556" y="210" width="24" height="44" rx="4" />
+        <rect x="612" y="210" width="24" height="44" rx="4" />
+      </g>
+    </g>
+
+    <!-- Уличные места -->
+    <g>
+      <text x="410" y="330" font-family="Inter, sans-serif" font-size="9" fill="#6B625B">ещё 4 места на улице после 19:00</text>
+      <g stroke="#C9BEA9" stroke-width="1" stroke-dasharray="4 4" fill="none">
+        <rect x="412" y="294" width="40" height="22" />
+        <rect x="456" y="294" width="40" height="22" />
+        <rect x="500" y="294" width="40" height="22" />
+        <rect x="544" y="294" width="40" height="22" />
+      </g>
+    </g>
+
+    <!-- Стрелка въезда -->
+    <g stroke="#C85A32" stroke-width="1.4" fill="none">
+      <path d="M342 70 v40" />
+      <path d="m336 104 6 8 6-8" />
+    </g>
+  </svg>
+
+  <figcaption class="parking-caption">
+    Въезд во двор — через арку с Покровки, сразу за домом 14. Вход в кофейню —
+    со двора, слева от арки. Вечером после 19:00 на улице освобождаются ещё
+    четыре места.
+  </figcaption>
+</figure>
+
+<style>
+  .parking {
+    border: 1px solid var(--color-line);
+    background: var(--color-kraft);
+  }
+
+  .parking-art {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .parking-caption {
+    padding: 0.875rem 1rem 1rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+    background: var(--color-paper);
+  }
+
+  .parking-compact .parking-caption {
+    font-size: 0.75rem;
+  }
+</style>
