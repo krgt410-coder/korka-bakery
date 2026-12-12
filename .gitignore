@@ -23,3 +23,6 @@ npm-debug.log*
 
 # артефакты проверки в браузере
 .playwright-mcp/
+
+pocketbase/CHANGELOG.md
+pocketbase/LICENSE.md

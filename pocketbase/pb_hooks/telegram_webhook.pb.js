@@ -126,8 +126,11 @@ function editMessageReplyMarkup(chatId, messageId, note) {
 /**
  * Регистрация webhook при старте приложения (идемпотентно).
  * Укажите публичный URL сайта в переменной окружения SITE_URL.
+ * PocketBase 0.23: хук называется onBootstrap (onAfterBootstrap удалён).
  */
-onAfterBootstrap((e) => {
+onBootstrap((e) => {
+  e.next();
+
   const token = $os.getenv('TELEGRAM_BOT_TOKEN');
   const secret = $os.getenv('TELEGRAM_WEBHOOK_SECRET');
   const siteUrl = $os.getenv('SITE_URL');

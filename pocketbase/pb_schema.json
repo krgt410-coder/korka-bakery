@@ -28,7 +28,9 @@
         { "id": "fld_mi_fat", "name": "fat", "type": "number", "min": 0 },
         { "id": "fld_mi_carbs", "name": "carbs", "type": "number", "min": 0 },
         { "id": "fld_mi_sort", "name": "sort", "type": "number", "min": 0 },
-        { "id": "fld_mi_available", "name": "available", "type": "bool" }
+        { "id": "fld_mi_available", "name": "available", "type": "bool" },
+        { "id": "fld_mi_created", "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+        { "id": "fld_mi_updated", "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
       ],
       "indexes": ["CREATE UNIQUE INDEX `idx_menu_items_slug` ON `menu_items` (`slug`)"]
     },
@@ -56,7 +58,9 @@
         { "id": "fld_ev_payment_status", "name": "payment_status", "type": "select", "maxSelect": 1, "values": ["none", "pending", "paid", "refunded"] },
         { "id": "fld_ev_payment_url", "name": "payment_url", "type": "url", "max": 500 },
         { "id": "fld_ev_yookassa_id", "name": "yookassa_payment_id", "type": "text", "max": 120 },
-        { "id": "fld_ev_prepayment", "name": "prepayment_amount", "type": "number", "min": 0, "max": 1000000 }
+        { "id": "fld_ev_prepayment", "name": "prepayment_amount", "type": "number", "min": 0, "max": 1000000 },
+        { "id": "fld_ev_created", "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+        { "id": "fld_ev_updated", "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
       ],
       "indexes": ["CREATE UNIQUE INDEX `idx_events_slug` ON `events` (`slug`)"]
     },
@@ -67,7 +71,7 @@
       "system": false,
       "listRule": null,
       "viewRule": null,
-      "createRule": "",
+      "createRule": "@request.body.pd_consent = true && @request.body.notified_telegram:isset = false && @request.body.payment_status:isset = false && @request.body.payment_url:isset = false && @request.body.yookassa_payment_id:isset = false && @request.body.prepayment_amount:isset = false && (@request.body.status:isset = false || @request.body.status = 'new') && (@request.body.source:isset = false || @request.body.source = 'site')",
       "updateRule": null,
       "deleteRule": null,
       "fields": [
@@ -87,7 +91,9 @@
         { "id": "fld_bk_payment_url", "name": "payment_url", "type": "url", "max": 500 },
         { "id": "fld_bk_yookassa_id", "name": "yookassa_payment_id", "type": "text", "max": 120 },
         { "id": "fld_bk_prepayment", "name": "prepayment_amount", "type": "number", "min": 0, "max": 1000000 },
-        { "id": "fld_bk_notified", "name": "notified_telegram", "type": "bool" }
+        { "id": "fld_bk_notified", "name": "notified_telegram", "type": "bool" },
+        { "id": "fld_bk_created", "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+        { "id": "fld_bk_updated", "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
       ],
       "indexes": [
         "CREATE INDEX `idx_bookings_date` ON `bookings` (`date`, `time`)",
@@ -101,7 +107,7 @@
       "system": false,
       "listRule": "approved = true",
       "viewRule": "approved = true",
-      "createRule": "",
+      "createRule": "@request.body.pd_consent = true && (@request.body.approved:isset = false || @request.body.approved = false)",
       "updateRule": null,
       "deleteRule": null,
       "fields": [
@@ -113,7 +119,9 @@
         { "id": "fld_rv_pd_consent", "name": "pd_consent", "type": "bool" },
         { "id": "fld_rv_consent_ts", "name": "consent_timestamp", "type": "date" },
         { "id": "fld_rv_privacy_version", "name": "privacy_version", "type": "text", "max": 32 },
-        { "id": "fld_rv_source", "name": "source", "type": "select", "maxSelect": 1, "values": ["site", "yandex", "2gis", "manual"] }
+        { "id": "fld_rv_source", "name": "source", "type": "select", "maxSelect": 1, "values": ["site", "yandex", "2gis", "manual"] },
+        { "id": "fld_rv_created", "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+        { "id": "fld_rv_updated", "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
       ],
       "indexes": ["CREATE INDEX `idx_reviews_approved` ON `reviews` (`approved`)"]
     },
@@ -130,7 +138,9 @@
       "fields": [
         { "id": "fld_ss_key", "name": "key", "type": "text", "required": true, "max": 60 },
         { "id": "fld_ss_value", "name": "value", "type": "text", "max": 2000 },
-        { "id": "fld_ss_json", "name": "payload", "type": "json", "maxSize": 20000 }
+        { "id": "fld_ss_json", "name": "payload", "type": "json", "maxSize": 20000 },
+        { "id": "fld_ss_created", "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+        { "id": "fld_ss_updated", "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
       ],
       "indexes": ["CREATE UNIQUE INDEX `idx_site_settings_key` ON `site_settings` (`key`)"]
     }
