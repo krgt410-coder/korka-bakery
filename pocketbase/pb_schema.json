@@ -1,0 +1,138 @@
+{
+  "_comment": "Схема PocketBase для gastrocafe «Полдень». Импорт в админке: Settings → Import collections. Формат совместим с PocketBase 0.23+. Поля оплаты (payment_status, payment_url, yookassa_payment_id, prepayment_amount) — резерв под ЮKassa, шлюз не подключён (AGENTS.md, п.1).",
+  "collections": [
+    {
+      "id": "col_menu_items",
+      "name": "menu_items",
+      "type": "base",
+      "system": false,
+      "listRule": "",
+      "viewRule": "",
+      "createRule": null,
+      "updateRule": null,
+      "deleteRule": null,
+      "fields": [
+        { "id": "fld_mi_slug", "name": "slug", "type": "text", "required": true, "min": 2, "max": 80, "pattern": "^[a-z0-9-]+$" },
+        { "id": "fld_mi_title", "name": "title", "type": "text", "required": true, "min": 2, "max": 120 },
+        { "id": "fld_mi_category", "name": "category", "type": "select", "required": true, "maxSelect": 1, "values": ["seasonal", "main", "coffee", "dessert"] },
+        { "id": "fld_mi_description", "name": "description", "type": "text", "required": true, "max": 400 },
+        { "id": "fld_mi_composition", "name": "composition", "type": "json", "maxSize": 4000 },
+        { "id": "fld_mi_allergens", "name": "allergens", "type": "json", "maxSize": 2000 },
+        { "id": "fld_mi_weight", "name": "weight", "type": "text", "max": 32 },
+        { "id": "fld_mi_price", "name": "price", "type": "number", "required": true, "min": 0, "max": 100000 },
+        { "id": "fld_mi_image", "name": "image", "type": "file", "maxSelect": 1, "maxSize": 5242880, "mimeTypes": ["image/webp", "image/jpeg", "image/png", "image/avif"] },
+        { "id": "fld_mi_is_hit", "name": "is_hit", "type": "bool" },
+        { "id": "fld_mi_is_seasonal", "name": "is_seasonal", "type": "bool" },
+        { "id": "fld_mi_calories", "name": "calories", "type": "number", "min": 0 },
+        { "id": "fld_mi_protein", "name": "protein", "type": "number", "min": 0 },
+        { "id": "fld_mi_fat", "name": "fat", "type": "number", "min": 0 },
+        { "id": "fld_mi_carbs", "name": "carbs", "type": "number", "min": 0 },
+        { "id": "fld_mi_sort", "name": "sort", "type": "number", "min": 0 },
+        { "id": "fld_mi_available", "name": "available", "type": "bool" }
+      ],
+      "indexes": ["CREATE UNIQUE INDEX `idx_menu_items_slug` ON `menu_items` (`slug`)"]
+    },
+    {
+      "id": "col_events",
+      "name": "events",
+      "type": "base",
+      "system": false,
+      "listRule": "",
+      "viewRule": "",
+      "createRule": null,
+      "updateRule": null,
+      "deleteRule": null,
+      "fields": [
+        { "id": "fld_ev_slug", "name": "slug", "type": "text", "required": true, "min": 2, "max": 80, "pattern": "^[a-z0-9-]+$" },
+        { "id": "fld_ev_title", "name": "title", "type": "text", "required": true, "min": 2, "max": 160 },
+        { "id": "fld_ev_subtitle", "name": "subtitle", "type": "text", "max": 200 },
+        { "id": "fld_ev_description", "name": "description", "type": "text", "required": true, "max": 4000 },
+        { "id": "fld_ev_starts_at", "name": "starts_at", "type": "date", "required": true },
+        { "id": "fld_ev_ends_at", "name": "ends_at", "type": "date" },
+        { "id": "fld_ev_price", "name": "price", "type": "number", "min": 0, "max": 1000000 },
+        { "id": "fld_ev_seats", "name": "seats", "type": "number", "min": 0, "max": 500 },
+        { "id": "fld_ev_image", "name": "image", "type": "file", "maxSelect": 1, "maxSize": 5242880, "mimeTypes": ["image/webp", "image/jpeg", "image/png", "image/avif"] },
+        { "id": "fld_ev_booking_url", "name": "booking_url", "type": "url", "max": 300 },
+        { "id": "fld_ev_payment_status", "name": "payment_status", "type": "select", "maxSelect": 1, "values": ["none", "pending", "paid", "refunded"] },
+        { "id": "fld_ev_payment_url", "name": "payment_url", "type": "url", "max": 500 },
+        { "id": "fld_ev_yookassa_id", "name": "yookassa_payment_id", "type": "text", "max": 120 },
+        { "id": "fld_ev_prepayment", "name": "prepayment_amount", "type": "number", "min": 0, "max": 1000000 }
+      ],
+      "indexes": ["CREATE UNIQUE INDEX `idx_events_slug` ON `events` (`slug`)"]
+    },
+    {
+      "id": "col_bookings",
+      "name": "bookings",
+      "type": "base",
+      "system": false,
+      "listRule": null,
+      "viewRule": null,
+      "createRule": "",
+      "updateRule": null,
+      "deleteRule": null,
+      "fields": [
+        { "id": "fld_bk_name", "name": "name", "type": "text", "required": true, "min": 2, "max": 60 },
+        { "id": "fld_bk_phone", "name": "phone", "type": "text", "required": true, "max": 20 },
+        { "id": "fld_bk_phone_display", "name": "phone_display", "type": "text", "max": 24 },
+        { "id": "fld_bk_date", "name": "date", "type": "text", "required": true, "max": 10 },
+        { "id": "fld_bk_time", "name": "time", "type": "text", "required": true, "max": 5 },
+        { "id": "fld_bk_guests", "name": "guests", "type": "number", "required": true, "min": 1, "max": 20 },
+        { "id": "fld_bk_comment", "name": "comment", "type": "text", "max": 600 },
+        { "id": "fld_bk_status", "name": "status", "type": "select", "maxSelect": 1, "values": ["new", "confirmed", "cancelled", "done"] },
+        { "id": "fld_bk_source", "name": "source", "type": "select", "maxSelect": 1, "values": ["site", "phone", "telegram", "walkin"] },
+        { "id": "fld_bk_pd_consent", "name": "pd_consent", "type": "bool" },
+        { "id": "fld_bk_consent_ts", "name": "consent_timestamp", "type": "date" },
+        { "id": "fld_bk_privacy_version", "name": "privacy_version", "type": "text", "max": 32 },
+        { "id": "fld_bk_payment_status", "name": "payment_status", "type": "select", "maxSelect": 1, "values": ["none", "pending", "paid", "refunded"] },
+        { "id": "fld_bk_payment_url", "name": "payment_url", "type": "url", "max": 500 },
+        { "id": "fld_bk_yookassa_id", "name": "yookassa_payment_id", "type": "text", "max": 120 },
+        { "id": "fld_bk_prepayment", "name": "prepayment_amount", "type": "number", "min": 0, "max": 1000000 },
+        { "id": "fld_bk_notified", "name": "notified_telegram", "type": "bool" }
+      ],
+      "indexes": [
+        "CREATE INDEX `idx_bookings_date` ON `bookings` (`date`, `time`)",
+        "CREATE INDEX `idx_bookings_status` ON `bookings` (`status`)"
+      ]
+    },
+    {
+      "id": "col_reviews",
+      "name": "reviews",
+      "type": "base",
+      "system": false,
+      "listRule": "approved = true",
+      "viewRule": "approved = true",
+      "createRule": "",
+      "updateRule": null,
+      "deleteRule": null,
+      "fields": [
+        { "id": "fld_rv_author", "name": "author", "type": "text", "required": true, "min": 2, "max": 40 },
+        { "id": "fld_rv_text", "name": "text", "type": "text", "required": true, "min": 20, "max": 1200 },
+        { "id": "fld_rv_rating", "name": "rating", "type": "number", "required": true, "min": 1, "max": 5 },
+        { "id": "fld_rv_visit_date", "name": "visit_date", "type": "date" },
+        { "id": "fld_rv_approved", "name": "approved", "type": "bool" },
+        { "id": "fld_rv_pd_consent", "name": "pd_consent", "type": "bool" },
+        { "id": "fld_rv_consent_ts", "name": "consent_timestamp", "type": "date" },
+        { "id": "fld_rv_privacy_version", "name": "privacy_version", "type": "text", "max": 32 },
+        { "id": "fld_rv_source", "name": "source", "type": "select", "maxSelect": 1, "values": ["site", "yandex", "2gis", "manual"] }
+      ],
+      "indexes": ["CREATE INDEX `idx_reviews_approved` ON `reviews` (`approved`)"]
+    },
+    {
+      "id": "col_site_settings",
+      "name": "site_settings",
+      "type": "base",
+      "system": false,
+      "listRule": "",
+      "viewRule": "",
+      "createRule": null,
+      "updateRule": null,
+      "deleteRule": null,
+      "fields": [
+        { "id": "fld_ss_key", "name": "key", "type": "text", "required": true, "max": 60 },
+        { "id": "fld_ss_value", "name": "value", "type": "text", "max": 2000 },
+        { "id": "fld_ss_json", "name": "payload", "type": "json", "maxSize": 20000 }
+      ],
+      "indexes": ["CREATE UNIQUE INDEX `idx_site_settings_key` ON `site_settings` (`key`)"]
+    }
+  ]
+}

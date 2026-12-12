@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MenuExplorer from '../../components/MenuExplorer.svelte';
+import { getMenuItems } from '../../lib/pocketbase';
+
+const items = await getMenuItems();
+const hits = items.filter((item) => item.isHit);
+---
+
+<BaseLayout
+  title="Меню — Полдень"
+  description="Меню кофейни и кухни «Полдень»: сезонные блюда, горячее, кофе собственной обжарки, десерты. Состав, вес и аллергены у каждой позиции."
+>
+  <header class="page-head">
+    <div class="head-inner">
+      <p class="eyebrow rise">Меню · обновлено в декабре</p>
+      <h1 class="page-title rise">
+        Кухня меняется<br />
+        <em>вместе с сезоном</em>
+      </h1>
+      <div class="head-meta rise rise-2">
+        <p>
+          Всё, что ниже, готовим на месте: крупы варим, хлеб печём, зерно
+          обжариваем сами. Если чего-то нет — не прячем в меню, а убираем
+          из списка.
+        </p>
+        <p class="head-note">
+          Аллергены указаны рядом с каждой позицией. При тяжёлой аллергии
+          предупредите официанта — проверим состав на кухне.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="menu-body" aria-label="Меню с фильтрами">
+    <MenuExplorer items={items} client:load />
+  </section>
+
+  {hits.length > 0 && (
+    <aside class="hits-aside">
+      <p class="hits-label">Чаще всего заказывают</p>
+      <ul class="hits-inline">
+        {hits.map((item) => (
+          <li><a href={`/menu/${item.slug}`}>{item.title} — {item.price} ₽</a></li>
+        ))}
+      </ul>
+    </aside>
+  )}
+
+  <section class="booking-cta">
+    <div class="cta-inner">
+      <h2 class="cta-title">Забронировать стол <em>на вечер</em></h2>
+      <p class="cta-text">
+        Пт и сб после 19:00 занято обычно за два дня. Оставьте заявку — подтвердим
+        звонком.
+      </p>
+      <button type="button" class="btn btn-primary" data-booking-open>Забронировать стол</button>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 2.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .page-head {
+      padding: 5rem 2.5rem 3.5rem;
+    }
+  }
+
+  .head-inner {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .head-inner {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: end;
+      gap: 4rem;
+    }
+  }
+
+  .page-title {
+    font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .page-title em {
+    font-style: italic;
+    color: var(--color-terra);
+  }
+
+  .head-meta {
+    display: grid;
+    gap: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+    max-width: 40rem;
+  }
+
+  @media (min-width: 1024px) {
+    .head-meta {
+      padding-bottom: 0.5rem;
+    }
+  }
+
+  .head-note {
+    font-size: 0.8125rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--color-line);
+    max-width: 34ch;
+  }
+
+  .menu-body {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 0 1.25rem 3rem;
+    border-top: 1px solid var(--color-line);
+    padding-top: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .menu-body {
+      padding: 2.5rem 2.5rem 4rem;
+    }
+  }
+
+  .hits-aside {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .hits-label {
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .hits-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    list-style: none;
+    font-size: 0.8125rem;
+  }
+
+  .hits-inline a {
+    color: var(--color-ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 0.125rem;
+  }
+
+  .hits-inline a:hover {
+    border-color: var(--color-terra);
+  }
+
+  .booking-cta {
+    max-width: 84rem;
+    margin: 3rem auto 0;
+    padding: 0 1.25rem 5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .booking-cta {
+      margin-top: 4rem;
+      padding: 0 2.5rem 8rem;
+    }
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+    padding: 2rem 1.25rem;
+    background: var(--color-kraft);
+    border: 1px solid var(--color-line);
+  }
+
+  @media (min-width: 1024px) {
+    .cta-inner {
+      padding: 2.5rem 3rem;
+    }
+  }
+
+  .cta-title {
+    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .cta-title em {
+    font-style: italic;
+    color: var(--color-muted);
+  }
+
+  .cta-text {
+    flex: 1;
+    min-width: 14rem;
+    max-width: 30rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+</style>

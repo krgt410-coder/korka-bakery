@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Страница не найдена — Полдень"
+  description="Страница не найдена. Вернитесь на главную, посмотрите меню или забронируйте стол."
+  noindex
+>
+  <section class="not-found">
+    <div class="body">
+      <p class="eyebrow rise">Ошибка 404</p>
+      <h1 class="title rise">Такой страницы<br /><em>нет в меню</em></h1>
+      <p class="text rise rise-2">
+        Возможно, ссылка устарела или в адресе опечатка. Ниже — куда можно
+        пойти вместо неё.
+      </p>
+      <div class="actions rise rise-3">
+        <a href="/" class="btn btn-primary">На главную</a>
+        <a href="/menu" class="text-link">Смотреть меню <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <nav class="links" aria-label="Популярные разделы">
+        <a href="/booking">Бронирование</a>
+        <a href="/afisha">Афиша событий</a>
+        <a href="/contacts">Контакты и схема проезда</a>
+        <a href="/reviews">Отзывы гостей</a>
+      </nav>
+    </div>
+    <div class="figure" aria-hidden="true">
+      <svg viewBox="0 0 320 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="400" fill="#F2ECE1" />
+        <circle cx="160" cy="168" r="96" stroke="#E3DACD" stroke-width="1" />
+        <circle cx="160" cy="168" r="64" stroke="#E3DACD" stroke-width="1" />
+        <path d="M160 96v144M88 168h144" stroke="#C85A32" stroke-width="1.5" />
+        <path d="M40 320h240" stroke="#D9CEBC" stroke-width="1" />
+        <path d="M64 320v-18M96 320v-10M128 320v-22M160 320v-12M192 320v-20M224 320v-10M256 320v-16" stroke="#D9CEBC" stroke-width="1" />
+        <text x="160" y="356" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" fill="#6B625B" letter-spacing="4">ПОЛДЕНЬ</text>
+      </svg>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 6rem;
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .not-found {
+      grid-template-columns: 1fr 0.7fr;
+      gap: 5rem;
+      padding: 5rem 2.5rem 9rem;
+      align-items: center;
+    }
+  }
+
+  .title {
+    font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0.75rem 0 1.25rem;
+  }
+
+  .title em {
+    font-style: italic;
+    color: var(--color-terra);
+  }
+
+  .text {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+    max-width: 32rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .links {
+    display: grid;
+    gap: 0;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+    max-width: 26rem;
+  }
+
+  .links a {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--color-terra);
+  }
+
+  .figure svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--color-line);
+  }
+</style>

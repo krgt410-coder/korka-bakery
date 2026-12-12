@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingForm from '../components/BookingForm.svelte';
+import ParkingScheme from '../components/ParkingScheme.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/site';
+---
+
+<BaseLayout
+  title="Бронирование стола — Полдень"
+  description="Забронировать стол в «Полдне» на Покровке: завтраки, ужины, банкеты. Подтверждаем звонком в течение рабочего дня."
+>
+  <section class="booking-page">
+    <div class="booking-intro">
+      <p class="eyebrow rise">Бронирование</p>
+      <h1 class="booking-title rise">Стол <em>на ваш вечер</em></h1>
+      <p class="booking-lede rise rise-2">
+        Оставьте заявку — перезвоним и подтвердим. На 6+ гостей и банкеты
+        лучше писать за три дня: соберём стол и предупредим кухню.
+      </p>
+
+      <dl class="booking-facts">
+        <div>
+          <dt>Телефон</dt>
+          <dd><a href={`tel:${site.phoneHref}`}>{site.phone}</a></dd>
+        </div>
+        <div>
+          <dt>Часы</dt>
+          <dd>{site.hoursShort}</dd>
+        </div>
+        <div>
+          <dt>Адрес</dt>
+          <dd>{site.actualAddress}</dd>
+        </div>
+        <div>
+          <dt>Для больших компаний</dt>
+          <dd><a href={`mailto:${site.bookingEmail}`}>{site.bookingEmail}</a></dd>
+        </div>
+      </dl>
+
+      <div class="booking-note">
+        <Icon name="pin" size={18} />
+        <p>
+          На машине удобнее заезжать с Потаповского переулка — во дворе четыре
+          места. Схема ниже.
+        </p>
+      </div>
+
+      <ParkingScheme compact />
+    </div>
+
+    <div class="booking-form-wrap">
+      <h2 class="form-title">Заявка на стол</h2>
+      <p class="form-sub">Все поля со звёздочкой обязательны.</p>
+      <BookingForm variant="page" client:load />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .booking-page {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 5rem;
+    display: grid;
+    gap: 3rem;
+  }
+
+  @media (min-width: 1024px) {
+    .booking-page {
+      grid-template-columns: 5fr 6fr;
+      gap: 5rem;
+      padding: 4.5rem 2.5rem 8rem;
+      align-items: start;
+    }
+  }
+
+  .booking-title {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin: 0.75rem 0 1.25rem;
+  }
+
+  .booking-title em {
+    font-style: italic;
+    color: var(--color-terra);
+  }
+
+  .booking-lede {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+    max-width: 34rem;
+  }
+
+  .booking-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+    max-width: 34rem;
+  }
+
+  .booking-facts dt {
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 0.375rem;
+  }
+
+  .booking-facts dd {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .booking-facts a {
+    color: var(--color-ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .booking-facts a:hover {
+    border-color: var(--color-terra);
+    color: var(--color-terra);
+  }
+
+  .booking-note {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-top: 2rem;
+    padding: 1rem 1.125rem;
+    background: var(--color-kraft);
+    border: 1px solid var(--color-line);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+    max-width: 34rem;
+  }
+
+  .booking-note svg {
+    flex: none;
+    margin-top: 0.125rem;
+    color: var(--color-terra);
+  }
+
+  .booking-form-wrap {
+    border: 1px solid var(--color-line);
+    background: var(--color-kraft);
+    padding: 1.5rem 1.25rem 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .booking-form-wrap {
+      padding: 2.25rem 2.25rem 2.5rem;
+    }
+  }
+
+  .form-title {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .form-sub {
+    margin-top: 0.375rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+</style>

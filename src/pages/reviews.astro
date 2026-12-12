@@ -1,0 +1,257 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReviewsWidget from '../components/ReviewsWidget.svelte';
+import Icon from '../components/Icon.astro';
+import { getApprovedReviews } from '../lib/pocketbase';
+import { site } from '../lib/site';
+
+const reviews = await getApprovedReviews(24);
+const average = reviews.length > 0
+  ? (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1)
+  : null;
+const distribution = [5, 4, 3, 2, 1].map((star) => ({
+  star,
+  count: reviews.filter((review) => review.rating === star).length,
+}));
+const maxCount = Math.max(1, ...distribution.map((row) => row.count));
+---
+
+<BaseLayout
+  title="Отзывы — Полдень"
+  description="Отзывы гостей «Полдня» на Покровке: оценки, впечатления о завтраках, ужинах и обслуживании. Оставьте свой отзыв."
+>
+  <header class="reviews-head">
+    <div class="head-main">
+      <p class="eyebrow rise">Отзывы</p>
+      <h1 class="reviews-title rise">Что говорят<br /><em>после обеда</em></h1>
+    </div>
+    <div class="head-side">
+      {average && (
+        <div class="rating-block">
+          <span class="rating-value">{average}</span>
+          <div class="rating-meta">
+            <span class="rating-stars" aria-label={`Средняя оценка ${average} из 5`}>
+              {[1, 2, 3, 4, 5].map(() => (
+                <Icon name="star" size={14} />
+              ))}
+            </span>
+            <span class="rating-count">{reviews.length} {reviews.length % 10 === 1 && reviews.length % 100 !== 11 ? 'отзыв' : 'отзывов'}</span>
+          </div>
+        </div>
+        <ul class="rating-bars" aria-label="Распределение оценок">
+          {distribution.map((row) => (
+            <li>
+              <span class="bar-label">{row.star}</span>
+              <span class="bar-track"><span class="bar-fill" style={`width:${(row.count / maxCount) * 100}%`}></span></span>
+              <span class="bar-count">{row.count}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p class="head-note">
+        Отзывы с площадок не переносим — здесь только те, что гости оставили
+        сами. Публикуем после проверки, обычно в течение дня.
+      </p>
+    </div>
+  </header>
+
+  <section class="reviews-body" aria-label="Отзывы гостей">
+    <ReviewsWidget initialReviews={reviews} client:load />
+  </section>
+
+  <section class="external" aria-labelledby="external-title">
+    <h2 id="external-title" class="external-title">Мы есть на площадках</h2>
+    <ul class="external-list">
+      <li>
+        <a href={site.reviewsLink} target="_blank" rel="noopener noreferrer">
+          <span>Яндекс.Карты</span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      </li>
+      <li>
+        <a href={site.gisLink} target="_blank" rel="noopener noreferrer">
+          <span>2ГИС</span>
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .reviews-head {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 2.5rem;
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .reviews-head {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 5rem;
+      padding: 5rem 2.5rem 3.5rem;
+      align-items: end;
+    }
+  }
+
+  .reviews-title {
+    font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-top: 0.75rem;
+  }
+
+  .reviews-title em {
+    font-style: italic;
+    color: var(--color-terra);
+  }
+
+  .head-side {
+    max-width: 30rem;
+  }
+
+  .rating-block {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .rating-value {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .rating-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .rating-stars {
+    display: flex;
+    gap: 0.125rem;
+    color: var(--color-terra);
+  }
+
+  .rating-count {
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .rating-bars {
+    list-style: none;
+    margin-top: 0.875rem;
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .rating-bars li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.6875rem;
+    color: var(--color-muted);
+  }
+
+  .bar-label {
+    width: 0.75rem;
+    text-align: right;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 3px;
+    background: var(--color-line);
+    display: block;
+  }
+
+  .bar-fill {
+    display: block;
+    height: 100%;
+    background: var(--color-terra);
+  }
+
+  .bar-count {
+    width: 1.25rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .head-note {
+    margin-top: 1.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+
+  .reviews-body {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    border-top: 1px solid var(--color-line);
+    padding-top: 2.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .reviews-body {
+      padding: 2.5rem 2.5rem 0;
+    }
+  }
+
+  .external {
+    max-width: 84rem;
+    margin: 3rem auto 0;
+    padding: 2rem 1.25rem 5rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  @media (min-width: 1024px) {
+    .external {
+      padding: 2.5rem 2.5rem 8rem;
+    }
+  }
+
+  .external-title {
+    font-size: 0.625rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+  }
+
+  .external-list {
+    list-style: none;
+    display: grid;
+    gap: 0;
+  }
+
+  @media (min-width: 768px) {
+    .external-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 3rem;
+    }
+  }
+
+  .external-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-line);
+    text-decoration: none;
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+  }
+
+  .external-list a:hover {
+    color: var(--color-terra);
+  }
+</style>

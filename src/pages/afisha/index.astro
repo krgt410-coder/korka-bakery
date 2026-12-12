@@ -1,0 +1,386 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DishArt from '../../components/DishArt.astro';
+import Icon from '../../components/Icon.astro';
+import { getEvents } from '../../lib/pocketbase';
+import type { EventItem } from '../../lib/content';
+
+const events = await getEvents();
+const now = Date.now();
+
+const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const weekdays = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+
+function parts(value: string) {
+  const date = new Date(value);
+  return {
+    day: String(date.getDate()).padStart(2, '0'),
+    month: months[date.getMonth()],
+    weekday: weekdays[date.getDay()],
+    time: `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`,
+    date,
+  };
+}
+
+function priceLabel(price: number | null): string {
+  return price && price > 0 ? `${price} ₽` : 'вход свободный';
+}
+
+const scheduled = events.filter(
+  (event): event is EventItem & { startsAt: string } => typeof event.startsAt === 'string',
+);
+
+const upcoming = scheduled
+  .filter((event) => new Date(event.startsAt).getTime() >= now)
+  .sort((a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime());
+
+const past = scheduled
+  .filter((event) => new Date(event.startsAt).getTime() < now)
+  .sort((a, b) => new Date(b.startsAt).getTime() - new Date(a.startsAt).getTime());
+
+const next = upcoming[0];
+---
+
+<BaseLayout
+  title="Афиша — Полдень"
+  description="Ужины, дегустации и завтраки в «Полдне»: расписание событий на Покровке, стоимость и бронирование мест."
+>
+  <header class="page-head">
+    <p class="eyebrow rise">Афиша</p>
+    <h1 class="page-title rise">Поводы собраться<br /><em>за одним столом</em></h1>
+    <p class="page-lede rise rise-2">
+      Раз в две недели готовим ужин из одного продукта или региона — от
+      фермерской баранины до тверских сыров. Мест немного: на такие вечера
+      сажаем за общий стол.
+    </p>
+  </header>
+
+  {next && (
+    <section class="next-event" aria-labelledby="next-title">
+      <div class="next-art">
+        <DishArt seed={next.slug} label={next.title} variant="event" />
+      </div>
+      <div class="next-body">
+        <p class="next-label">Ближайшее · {parts(next.startsAt).day} {parts(next.startsAt).month}</p>
+        <h2 id="next-title" class="next-title">{next.title}</h2>
+        <p class="next-sub">{next.subtitle}</p>
+        <p class="next-desc">{next.description}</p>
+        <dl class="next-meta">
+          <div>
+            <dt>Начало</dt>
+            <dd>{parts(next.startsAt).weekday}, {parts(next.startsAt).time}</dd>
+          </div>
+          <div>
+            <dt>Стоимость</dt>
+            <dd>{priceLabel(next.price)}</dd>
+          </div>
+          <div>
+            <dt>Мест</dt>
+            <dd>{next.seats}</dd>
+          </div>
+        </dl>
+        <a href={`/afisha/${next.slug}`} class="btn btn-primary">Подробнее и бронь</a>
+      </div>
+    </section>
+  )}
+
+  <section class="list-section" aria-labelledby="upcoming-title">
+    <h2 id="upcoming-title" class="list-title">Расписание</h2>
+    {upcoming.length === 0 ? (
+      <p class="empty">Пока новых дат нет. Следите за анонсами в Telegram — пишем там первыми.</p>
+    ) : (
+      <ul class="event-rows">
+        {upcoming.map((event) => {
+          const when = parts(event.startsAt);
+          return (
+            <li>
+              <a href={`/afisha/${event.slug}`} class="event-row">
+                <span class="event-date">
+                  <span class="event-day">{when.day}</span>
+                  <span class="event-month">{when.month}</span>
+                </span>
+                <span class="event-main">
+                  <span class="event-name">{event.title}</span>
+                  <span class="event-sub">{event.subtitle}</span>
+                </span>
+                <span class="event-time">{when.weekday}, {when.time}</span>
+                <span class="event-price">{event.price && event.price > 0 ? `${event.price} ₽` : '—'}</span>
+                <span class="event-arrow" aria-hidden="true"><Icon name="arrow-right" size={16} /></span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+  </section>
+
+  {past.length > 0 && (
+    <section class="list-section past" aria-labelledby="past-title">
+      <h2 id="past-title" class="list-title">Уже прошло</h2>
+      <ul class="past-list">
+        {past.map((event) => {
+          const when = parts(event.startsAt);
+          return (
+            <li>
+              <span>{when.day} {when.month}</span>
+              <span>{event.title}</span>
+              <span>{event.seats} гостей</span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .page-head {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 2.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .page-head {
+      padding: 5rem 2.5rem 3.5rem;
+    }
+  }
+
+  .page-title {
+    font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0.75rem 0 1.5rem;
+  }
+
+  .page-title em {
+    font-style: italic;
+    color: var(--color-terra);
+  }
+
+  .page-lede {
+    max-width: 42rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .next-event {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 900px) {
+    .next-event {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      padding: 0 2.5rem;
+      align-items: center;
+    }
+  }
+
+  .next-art {
+    border: 1px solid var(--color-line);
+  }
+
+  .next-label {
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-terra);
+  }
+
+  .next-title {
+    font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin: 0.625rem 0 0.5rem;
+  }
+
+  .next-sub {
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+  }
+
+  .next-desc {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+
+  .next-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin: 1.75rem 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .next-meta dt {
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .next-meta dd {
+    font-size: 0.9375rem;
+  }
+
+  .list-section {
+    max-width: 84rem;
+    margin: 4rem auto 0;
+    padding: 0 1.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .list-section {
+      margin-top: 6rem;
+      padding: 0 2.5rem;
+    }
+  }
+
+  .list-title {
+    font-size: 0.6875rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-ink);
+  }
+
+  .event-rows {
+    list-style: none;
+  }
+
+  .event-row {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr auto;
+    grid-template-areas:
+      'date main arrow'
+      'date time price';
+    gap: 0.25rem 1rem;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--color-line);
+    text-decoration: none;
+    color: var(--color-ink);
+    transition: background-color 300ms var(--ease-craft);
+  }
+
+  @media (min-width: 768px) {
+    .event-row {
+      grid-template-columns: 4rem minmax(0, 1fr) 10rem 6rem 1.5rem;
+      grid-template-areas: 'date main time price arrow';
+      padding: 1.5rem 0;
+    }
+  }
+
+  .event-row:hover {
+    background: var(--color-kraft);
+  }
+
+  .event-date {
+    grid-area: date;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1;
+  }
+
+  .event-day {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+  }
+
+  .event-month {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+    margin-top: 0.125rem;
+  }
+
+  .event-main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .event-name {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+  }
+
+  .event-sub {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  .event-time {
+    grid-area: time;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  .event-price {
+    grid-area: price;
+    font-size: 0.8125rem;
+    color: var(--color-ink);
+    justify-self: end;
+  }
+
+  @media (min-width: 768px) {
+    .event-price {
+      justify-self: end;
+    }
+  }
+
+  .event-arrow {
+    grid-area: arrow;
+    color: var(--color-muted);
+    display: flex;
+    transition: transform 300ms var(--ease-craft), color 300ms var(--ease-craft);
+  }
+
+  .event-row:hover .event-arrow {
+    transform: translateX(4px);
+    color: var(--color-terra);
+  }
+
+  .empty {
+    padding: 2rem 0;
+    font-size: 0.9375rem;
+    color: var(--color-muted);
+  }
+
+  .past .list-title {
+    border-color: var(--color-line);
+    margin-bottom: 0.5rem;
+  }
+
+  .past-list {
+    list-style: none;
+  }
+
+  .past-list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+</style>

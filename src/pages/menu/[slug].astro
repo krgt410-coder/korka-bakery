@@ -1,0 +1,304 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DishArt from '../../components/DishArt.astro';
+import Icon from '../../components/Icon.astro';
+import { getMenuItemBySlug, getMenuItems } from '../../lib/pocketbase';
+import { categoryLabels } from '../../lib/content';
+
+const { slug } = Astro.params;
+const item = await getMenuItemBySlug(slug ?? '');
+
+if (!item) {
+  return Astro.redirect('/404', 302);
+}
+
+const all = await getMenuItems();
+const siblings = all.filter((entry) => entry.category === item.category && entry.slug !== item.slug).slice(0, 3);
+const nutrition = [
+  item.calories ? { label: 'ккал', value: String(item.calories) } : null,
+  item.protein ? { label: 'белки', value: `${item.protein} г` } : null,
+  item.fat ? { label: 'жиры', value: `${item.fat} г` } : null,
+  item.carbs ? { label: 'углеводы', value: `${item.carbs} г` } : null,
+].filter((row): row is { label: string; value: string } => row !== null);
+---
+
+<BaseLayout
+  title={`${item.title} — меню «Полдень»`}
+  description={`${item.title}: ${item.description} Состав и аллергены. ${item.price} ₽ за ${item.weight} г.`}
+>
+  <article class="dish">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <a href="/menu">Меню</a>
+      <span aria-hidden="true">·</span>
+      <span>{categoryLabels[item.category]}</span>
+    </nav>
+
+    <div class="dish-grid">
+      <div class="dish-art">
+        <DishArt
+          seed={item.slug}
+          label={item.title}
+          variant={item.category === 'coffee' ? 'cup' : 'plate'}
+          class="dish-frame"
+        />
+      </div>
+
+      <div class="dish-info">
+        <p class="eyebrow">{categoryLabels[item.category]}{item.isSeasonal ? ' · сезон' : ''}</p>
+        <h1 class="dish-title">{item.title}</h1>
+        <p class="dish-price">{item.price} <span>₽</span> <span class="dish-weight">/ {item.weight} г</span></p>
+        <p class="dish-desc">{item.description}</p>
+
+        {item.composition.length > 0 && (
+          <section class="dish-block" aria-labelledby="composition">
+            <h2 id="composition" class="dish-block-title">Состав</h2>
+            <p class="dish-copy">{item.composition.join(' · ')}</p>
+          </section>
+        )}
+
+        {item.allergens.length > 0 && (
+          <section class="dish-block" aria-labelledby="allergens">
+            <h2 id="allergens" class="dish-block-title">Аллергены</h2>
+            <ul class="allergen-list">
+              {item.allergens.map((entry) => <li>{entry}</li>)}
+            </ul>
+          </section>
+        )}
+
+        {nutrition.length > 0 && (
+          <dl class="nutrition">
+            {nutrition.map((row) => (
+              <div>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <div class="dish-actions">
+          <button type="button" class="btn btn-primary" data-booking-open>Забронировать стол</button>
+          <a href="/menu" class="text-link">Всё меню <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+    </div>
+
+    {siblings.length > 0 && (
+      <aside class="siblings" aria-labelledby="also">
+        <h2 id="also" class="siblings-title">Ещё из раздела «{categoryLabels[item.category]}»</h2>
+        <ul class="siblings-list">
+          {siblings.map((entry) => (
+            <li>
+              <a href={`/menu/${entry.slug}`}>
+                <span class="sib-name">{entry.title}</span>
+                <span class="sib-price">{entry.price} ₽</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .dish {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .dish {
+      padding: 3rem 2.5rem 8rem;
+    }
+  }
+
+  .crumbs {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 2rem;
+  }
+
+  .crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--color-terra);
+  }
+
+  .dish-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .dish-grid {
+      grid-template-columns: 0.9fr 1fr;
+      gap: 4.5rem;
+      align-items: start;
+    }
+  }
+
+  .dish-frame {
+    border: 1px solid var(--color-line);
+  }
+
+  .dish-title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin: 0.75rem 0 1rem;
+  }
+
+  .dish-price {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--color-ink);
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .dish-price span:first-child {
+    color: var(--color-muted);
+    font-size: 1rem;
+  }
+
+  .dish-weight {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+  }
+
+  .dish-desc {
+    margin-top: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+    max-width: 36rem;
+  }
+
+  .dish-block {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+    max-width: 36rem;
+  }
+
+  .dish-block-title {
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .dish-copy {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: var(--color-ink);
+  }
+
+  .allergen-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+  }
+
+  .allergen-list li {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--color-line);
+    color: var(--color-muted);
+  }
+
+  .nutrition {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2.5rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+    max-width: 36rem;
+  }
+
+  .nutrition dt {
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .nutrition dd {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  .dish-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .siblings {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .siblings-title {
+    font-size: 0.875rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+  }
+
+  .siblings-list {
+    list-style: none;
+    display: grid;
+    gap: 0;
+  }
+
+  @media (min-width: 768px) {
+    .siblings-list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 2.5rem;
+    }
+  }
+
+  .siblings-list a {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--color-line);
+    text-decoration: none;
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+  }
+
+  .siblings-list a:hover .sib-name {
+    color: var(--color-terra);
+  }
+
+  .sib-price {
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+</style>

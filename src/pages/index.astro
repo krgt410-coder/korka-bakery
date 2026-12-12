@@ -1,0 +1,967 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DishArt from '../components/DishArt.astro';
+import MapFacade from '../components/MapFacade.svelte';
+import ReviewsWidget from '../components/ReviewsWidget.svelte';
+import { site } from '../lib/site';
+import { getMenuItems, getEvents, getApprovedReviews } from '../lib/pocketbase';
+import { concepts } from '../lib/content';
+
+const [items, events, reviews] = await Promise.all([
+  getMenuItems(),
+  getEvents(),
+  getApprovedReviews(6),
+]);
+
+const hits = items.filter((item) => item.isHit).slice(0, 3);
+const seasonal = items.filter((item) => item.isSeasonal).slice(0, 2);
+
+const now = new Date();
+const upcoming = events
+  .filter((event) => event.startsAt && new Date(event.startsAt) >= now)
+  .sort((a, b) => new Date(a.startsAt!).getTime() - new Date(b.startsAt!).getTime());
+const nextEvent = upcoming[0] ?? events[0];
+
+function formatDay(iso: string | null): { day: string; month: string } {
+  if (!iso) return { day: '—', month: '' };
+  const date = new Date(iso);
+  const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  return { day: String(date.getDate()).padStart(2, '0'), month: months[date.getMonth()] };
+}
+---
+
+<BaseLayout
+  title="Полдень — кофейня и кухня на Покровке"
+  description="Кофейня и кухня на Покровке: зерно собственной обжарки, выпечка с утра, горячее с полудня. Бронь стола без предоплаты."
+  transparentHeader={false}
+>
+  <!-- ═══ HERO: асимметричная журнальная сетка ═══ -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-lead">
+        <p class="hero-eyebrow rise">Москва · Покровка, 14</p>
+
+        <h1 class="hero-title rise">
+          Завтрак<br />
+          заканчивается<br />
+          <em>в полдень</em>
+        </h1>
+
+        <div class="hero-lede rise rise-2">
+          <p>
+            Кофе начинаем варить в семь утра. К полудню — горячее, к трём —
+            выпечка второй волны. Меню меняется вместе с сезоном, а не с
+            маркетинговым планом.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-booking-open>
+              Забронировать стол
+            </button>
+            <a href="/menu" class="hero-link">
+              Смотреть меню
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media rise rise-3">
+        <div class="hero-frame frame">
+          <DishArt seed={7} variant="interior" />
+        </div>
+        <div class="hero-caption">
+          <span class="hero-caption-mark">01</span>
+          <p>
+            Зал на сорок мест. Большие окна на Покровку, две обжарки в неделю
+            прямо за стойкой.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Часы</span>
+        <span class="meta-value">Пн–Чт 08–22 · Пт–Сб 08–00</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Телефон</span>
+        <a class="meta-value" href={`tel:${site.phoneHref}`}>{site.phone}</a>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Сегодня</span>
+        <span class="meta-value">{items.length} позиций в меню</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ КОНЦЕПЦИЯ: 5 / 7 колонок, без карточек с иконками ═══ -->
+  <section class="concept" aria-labelledby="concept-title">
+    <div class="concept-grid">
+      <div class="concept-head">
+        <span class="section-num">02 — О нас</span>
+        <h2 id="concept-title" class="concept-title">
+          {concepts[0].lead}
+          <em>Так вышло.</em>
+        </h2>
+      </div>
+
+      <div class="concept-body">
+        <p class="concept-text">{concepts[0].body}</p>
+
+        <blockquote class="pull-quote">
+          <p>
+            «Крупу, молоко и овощи возим из трёх областей. Зерно обжариваем
+            сами — по средам и субботам».
+          </p>
+          <cite>Артём, обжарщик</cite>
+        </blockquote>
+
+        <p class="concept-footnote">{concepts[0].footnote}</p>
+
+        <a href="/about" class="text-link">Подробнее о нас и поставщиках</a>
+      </div>
+    </div>
+
+    <div class="concept-strip">
+      <div class="strip-item">
+        <span class="strip-num">03</span>
+        <span class="strip-label">области, откуда привозим продукты</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-num">2×</span>
+        <span class="strip-label">обжарки зерна в неделю, у нас же</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-num">18</span>
+        <span class="strip-label">минут — столько варим гречку, не больше</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-num">40</span>
+        <span class="strip-label">мест в зале, двенадцать — у окна</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ХИТЫ: строчные позиции, не сетка карточек ═══ -->
+  <section class="hits" aria-labelledby="hits-title">
+    <div class="hits-head">
+      <span class="section-num">03 — Из меню</span>
+      <h2 id="hits-title" class="hits-title">Три блюда, за которыми возвращаются</h2>
+      <a href="/menu" class="text-link">Всё меню</a>
+    </div>
+
+    <ol class="hits-list">
+      {hits.map((item, index) => (
+        <li class="hit-row">
+          <a href={`/menu/${item.slug}`} class="hit-link">
+            <span class="hit-index">{String(index + 1).padStart(2, '0')}</span>
+            <div class="hit-media">
+              <DishArt seed={index + 3} variant={item.category === 'coffee' ? 'cup' : 'plate'} />
+            </div>
+            <div class="hit-body">
+              <div class="hit-top">
+                <h3 class="hit-name">{item.title}</h3>
+                <span class="hit-price">{item.price} ₽</span>
+              </div>
+              <p class="hit-desc">{item.description}</p>
+              <p class="hit-meta">
+                {item.weight}
+                {item.composition.length > 0 && <span> · {item.composition.slice(0, 3).join(', ')}</span>}
+              </p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    {seasonal.length > 0 && (
+      <aside class="seasonal-note">
+        <span class="seasonal-badge">Сейчас в сезоне</span>
+        <p>
+          {seasonal.map((item) => item.title).join(' · ')} — готовим, пока
+          привозят урожай.
+        </p>
+      </aside>
+    )}
+  </section>
+
+  <!-- ═══ АФИША-ТИЗЕР ═══ -->
+  <section class="afisha-teaser" aria-labelledby="afisha-title">
+    <div class="afisha-inner">
+      <div class="afisha-text">
+        <span class="section-num">04 — Афиша</span>
+        <h2 id="afisha-title" class="afisha-title">
+          {nextEvent?.title ?? 'События'}
+        </h2>
+        {nextEvent && (
+          <>
+            <p class="afisha-sub">{nextEvent.subtitle}</p>
+            <p class="afisha-desc">{nextEvent.description}</p>
+            <div class="afisha-row">
+              <div class="afisha-date">
+                <span class="afisha-day">{formatDay(nextEvent.startsAt).day}</span>
+                <span class="afisha-month">{formatDay(nextEvent.startsAt).month}</span>
+              </div>
+              {nextEvent.price !== null && (
+                <p class="afisha-price">{nextEvent.price} ₽ с гостя</p>
+              )}
+              {nextEvent.seats !== null && (
+                <p class="afisha-seats">{nextEvent.seats} мест</p>
+              )}
+            </div>
+            <a href={`/afisha/${nextEvent.slug}`} class="btn btn-ghost afisha-cta">
+              Записаться на событие
+            </a>
+          </>
+        )}
+      </div>
+
+      <a href="/afisha" class="afisha-media frame">
+        <DishArt seed={11} variant="event" label="Афиша" />
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ ОТЗЫВЫ ═══ -->
+  <section class="reviews-home" aria-labelledby="reviews-title">
+    <div class="reviews-head">
+      <span class="section-num">05 — Гости</span>
+      <h2 id="reviews-title" class="reviews-title">
+        Что говорят <em>наши гости</em>
+      </h2>
+      <a href="/reviews" class="text-link">Все отзывы</a>
+    </div>
+
+    <ReviewsWidget initialReviews={reviews} compact={true} />
+  </section>
+
+  <!-- ═══ КАРТА-ФАСАД ═══ -->
+  <section class="map-section" aria-labelledby="map-title">
+    <div class="map-head">
+      <span class="section-num">06 — Как найти</span>
+      <h2 id="map-title" class="map-title">
+        Покровка, 14, стр. 1<br />
+        <em>вход со двора</em>
+      </h2>
+      <p class="map-note">
+        Пять минут от Китай-города. Парковка — во дворе, четыре места;
+        ещё столько же на улице после 19:00.
+      </p>
+    </div>
+
+    <MapFacade client:visible title="Карта: Покровка, 14" />
+  </section>
+</BaseLayout>
+
+<style>
+  /* ── Hero ─────────────────────────────────────────────── */
+  .hero {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 0;
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      padding: 4rem 2.5rem 0;
+    }
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 4rem;
+      align-items: end;
+    }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 7.4vw, 6rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-weight: 400;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--color-terra);
+  }
+
+  .hero-lede {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 2rem;
+    max-width: 34rem;
+  }
+
+  @media (min-width: 1280px) {
+    .hero-lede {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 2.5rem;
+      max-width: none;
+      margin-top: 2.5rem;
+    }
+  }
+
+  .hero-lede p {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+    max-width: 38ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+  }
+
+  .hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 0.125rem;
+    transition: border-color 300ms var(--ease-craft), gap 300ms var(--ease-craft);
+  }
+
+  .hero-link:hover {
+    border-color: var(--color-terra);
+    gap: 0.75rem;
+  }
+
+  .hero-media {
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-media {
+      padding-bottom: 0.5rem;
+    }
+  }
+
+  .hero-frame {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-frame {
+      aspect-ratio: 5 / 6;
+      max-width: 26rem;
+      margin-left: auto;
+    }
+  }
+
+  .hero-caption {
+    display: flex;
+    gap: 0.875rem;
+    max-width: 26rem;
+    margin-left: auto;
+  }
+
+  .hero-caption-mark {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    color: var(--color-terra);
+    line-height: 1.5;
+    flex-shrink: 0;
+  }
+
+  .hero-caption p {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--color-muted);
+    max-width: 34ch;
+  }
+
+  .hero-meta {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  @media (min-width: 640px) {
+    .hero-meta {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-meta {
+      margin-top: 3.5rem;
+    }
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .meta-label {
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .meta-value {
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  a.meta-value:hover {
+    color: var(--color-terra-dark);
+  }
+
+  /* ── Общие подписи секций ────────────────────────────── */
+  .section-num {
+    display: block;
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .text-link {
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 0.125rem;
+    transition: border-color 300ms var(--ease-craft);
+    white-space: nowrap;
+  }
+
+  .text-link:hover {
+    border-color: var(--color-terra);
+  }
+
+  /* ── Концепция ───────────────────────────────────────── */
+  .concept {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 5rem 1.25rem 0;
+  }
+
+  @media (min-width: 1024px) {
+    .concept {
+      padding: 8rem 2.5rem 0;
+    }
+  }
+
+  .concept-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .concept-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 5rem;
+      align-items: start;
+    }
+  }
+
+  .concept-title {
+    font-size: clamp(1.875rem, 3.6vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .concept-title em {
+    display: block;
+    font-style: italic;
+    color: var(--color-muted);
+    margin-top: 0.25rem;
+  }
+
+  .concept-body {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 36rem;
+  }
+
+  @media (min-width: 1024px) {
+    .concept-body {
+      padding-top: 2.75rem;
+    }
+  }
+
+  .concept-text {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-ink);
+  }
+
+  .pull-quote {
+    border-left: 2px solid var(--color-terra);
+    padding-left: 1.25rem;
+  }
+
+  .pull-quote p {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-style: italic;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+  }
+
+  .pull-quote cite {
+    display: block;
+    margin-top: 0.625rem;
+    font-size: 0.6875rem;
+    font-style: normal;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .concept-footnote {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+
+  .concept-strip {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  @media (min-width: 640px) {
+    .concept-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .concept-strip {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 4.5rem;
+    }
+  }
+
+  .strip-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .strip-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-terra);
+  }
+
+  .strip-label {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+    max-width: 20ch;
+  }
+
+  /* ── Хиты ────────────────────────────────────────────── */
+  .hits {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 5rem 1.25rem 0;
+  }
+
+  @media (min-width: 1024px) {
+    .hits {
+      padding: 8rem 2.5rem 0;
+    }
+  }
+
+  .hits-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .hits-head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+  }
+
+  .hits-title {
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    max-width: 26ch;
+  }
+
+  .hits-list {
+    list-style: none;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .hit-row {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .hit-link {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem 1.25rem;
+    align-items: start;
+    padding: 1.5rem 0;
+    text-decoration: none;
+    transition: background-color 400ms var(--ease-craft);
+  }
+
+  @media (min-width: 768px) {
+    .hit-link {
+      grid-template-columns: 2.5rem 7rem 1fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 1.75rem 0.5rem;
+    }
+  }
+
+  .hit-link:hover {
+    background: color-mix(in srgb, var(--color-kraft) 60%, transparent);
+  }
+
+  .hit-index {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    padding-top: 0.25rem;
+  }
+
+  .hit-media {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .hit-media {
+      display: block;
+      width: 7rem;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid var(--color-line);
+    }
+    .hit-media :global(svg) {
+      transition: transform 700ms var(--ease-craft);
+    }
+    .hit-link:hover .hit-media :global(svg) {
+      transform: scale(1.04);
+    }
+  }
+
+  .hit-body {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .hit-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .hit-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  @media (min-width: 768px) {
+    .hit-name {
+      font-size: 1.5rem;
+    }
+  }
+
+  .hit-price {
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .hit-desc {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+    max-width: 54ch;
+  }
+
+  .hit-meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--color-muted);
+    opacity: 0.85;
+  }
+
+  .seasonal-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 1rem;
+    margin-top: 2rem;
+    padding: 1rem 1.25rem;
+    background: var(--color-kraft);
+    border: 1px solid var(--color-line);
+  }
+
+  .seasonal-badge {
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-sage);
+    border: 1px solid color-mix(in srgb, var(--color-sage) 40%, transparent);
+    padding: 0.1875rem 0.5rem;
+  }
+
+  .seasonal-note p {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  /* ── Афиша ───────────────────────────────────────────── */
+  .afisha-teaser {
+    max-width: 84rem;
+    margin: 5rem auto 0;
+    padding: 0 1.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .afisha-teaser {
+      margin-top: 8rem;
+      padding: 0 2.5rem;
+    }
+  }
+
+  .afisha-inner {
+    display: grid;
+    gap: 2rem;
+    padding: 2rem 1.25rem;
+    background: var(--color-kraft);
+    border: 1px solid var(--color-line);
+  }
+
+  @media (min-width: 768px) {
+    .afisha-inner {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .afisha-inner {
+      padding: 3.5rem;
+    }
+  }
+
+  .afisha-text {
+    display: grid;
+    gap: 0.875rem;
+    align-content: start;
+  }
+
+  .afisha-title {
+    font-size: clamp(1.625rem, 3vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 22ch;
+  }
+
+  .afisha-sub {
+    font-size: 0.8125rem;
+    color: var(--color-sage);
+    letter-spacing: 0.02em;
+  }
+
+  .afisha-desc {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-muted);
+    max-width: 46ch;
+  }
+
+  .afisha-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .afisha-date {
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+  }
+
+  .afisha-day {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--color-ink);
+  }
+
+  .afisha-month {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .afisha-price,
+  .afisha-seats {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+  }
+
+  .afisha-cta {
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+
+  .afisha-media {
+    display: block;
+    aspect-ratio: 4 / 5;
+    max-width: 18rem;
+    width: 100%;
+  }
+
+  @media (max-width: 767px) {
+    .afisha-media {
+      display: none;
+    }
+  }
+
+  /* ── Отзывы на главной ───────────────────────────────── */
+  .reviews-home {
+    max-width: 84rem;
+    margin: 5rem auto 0;
+    padding: 0 1.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .reviews-home {
+      margin-top: 8rem;
+      padding: 0 2.5rem;
+    }
+  }
+
+  .reviews-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .reviews-head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+  }
+
+  .reviews-title {
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .reviews-title em {
+    font-style: italic;
+    color: var(--color-muted);
+  }
+
+  /* ── Карта ───────────────────────────────────────────── */
+  .map-section {
+    max-width: 84rem;
+    margin: 5rem auto 0;
+    padding: 0 1.25rem 5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .map-section {
+      margin-top: 8rem;
+      padding: 0 2.5rem 8rem;
+    }
+  }
+
+  .map-head {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .map-head {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+      gap: 3rem;
+    }
+  }
+
+  .map-title {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .map-title em {
+    font-style: italic;
+    color: var(--color-muted);
+  }
+
+  .map-note {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-muted);
+    max-width: 44ch;
+  }
+</style>
