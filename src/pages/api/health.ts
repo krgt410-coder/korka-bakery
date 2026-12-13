@@ -4,13 +4,13 @@
  */
 
 import type { APIRoute } from 'astro';
-import { env } from '../../lib/env';
+import { envOr } from '../../lib/env';
 
 export const prerender = false;
 
 export const GET: APIRoute = async () => {
-  const pbUrl = (env('POCKETBASE_URL') ?? '').replace(/\/+$/, '');
-  let pocketbase = 'not_configured';
+  const pbUrl = envOr('POCKETBASE_URL', 'http://127.0.0.1:8090').replace(/\/+$/, '');
+  let pocketbase = 'unknown';
 
   if (pbUrl) {
     const controller = new AbortController();
