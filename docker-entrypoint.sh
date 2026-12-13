@@ -9,6 +9,12 @@ PB_PORT="${PB_INTERNAL_PORT:-8090}"
 if [ "$ENABLE_PB" = "1" ]; then
   mkdir -p "$PB_DATA_DIR" /app/pocketbase/pb_hooks
 
+  # Суперпользователь — до старта сервера, чтобы не ловить блокировку базы.
+  if [ -n "${PB_ADMIN_EMAIL:-}" ] && [ -n "${PB_ADMIN_PASSWORD:-}" ]; then
+    /app/pocketbase/pocketbase superuser upsert "$PB_ADMIN_EMAIL" "$PB_ADMIN_PASSWORD" \
+      --dir="$PB_DATA_DIR" >/tmp/superuser.log 2>&1 || true
+  fi
+
   # PocketBase слушает только loopback: наружу отдаёт Astro, админка — через прокси.
   echo "[entrypoint] PocketBase → 127.0.0.1:${PB_PORT}"
   /app/pocketbase/pocketbase serve \
@@ -18,12 +24,6 @@ if [ "$ENABLE_PB" = "1" ]; then
     --automigrate=1 \
     >/tmp/pocketbase.log 2>&1 &
   PB_PID=$!
-
-  # Суперпользователь создаётся один раз; при повторном запуске команда обновляет пароль.
-  if [ -n "${PB_ADMIN_EMAIL:-}" ] && [ -n "${PB_ADMIN_PASSWORD:-}" ]; then
-    /app/pocketbase/pocketbase superuser upsert "$PB_ADMIN_EMAIL" "$PB_ADMIN_PASSWORD" \
-      --dir="$PB_DATA_DIR" >/tmp/superuser.log 2>&1 || true
-  fi
 
   # Схема + демо-контент. Ошибки не фатальны: сайт работает и на офлайн-фолбэке.
   node /app/scripts/bootstrap-pb.mjs || true
