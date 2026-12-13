@@ -63,7 +63,7 @@
           <path d="M30 250 H610" />
         </g>
         <text x="24" y="108" font-family="Inter, sans-serif" font-size="11" fill="#6B625B" letter-spacing="2">ПОКРОВКА</text>
-        <text x="480" y="108" font-family="Inter, sans-serif" font-size="11" fill="#6B625B" letter-spacing="2">УЛ. ПОТАПОВСКИЙ ПЕР.</text>
+        <text x="616" y="108" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#6B625B" letter-spacing="2">ПОТАПОВСКИЙ ПЕР.</text>
 
         <g>
           <circle cx="360" cy="196" r="26" fill="#C85A32" opacity="0.12" />
@@ -83,7 +83,7 @@
       </svg>
 
       <div class="map-overlay">
-        <p class="map-stub-title">Показать карту</p>
+        <p class="map-stub-title">Покровка, 14, стр. 1</p>
         <p class="map-stub-text">
           Карта Яндекса подключится после клика — IP-адрес не передаётся, пока вы не
           согласитесь. Это ускоряет загрузку страницы.
@@ -150,7 +150,6 @@
     display: grid;
     min-height: 320px;
   }
-
   @media (min-width: 768px) {
     .map-stub {
       min-height: 420px;
@@ -177,13 +176,45 @@
     justify-content: flex-end;
     gap: 0.75rem;
     padding: 1.5rem;
-    background: linear-gradient(to top, color-mix(in srgb, #faf7f2 94%, transparent) 0%, transparent 70%);
+    /* Градиент на всю ширину — иначе по краю видна резкая граница панели. */
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, #faf7f2 99%, transparent) 0%,
+      color-mix(in srgb, #faf7f2 96%, transparent) 40%,
+      color-mix(in srgb, #faf7f2 62%, transparent) 72%,
+      transparent 92%
+    );
+  }
+
+  @media (max-width: 47.9375rem) {
+    /* На телефоне схема сверху, текст и кнопки — отдельным блоком снизу:
+       так ничего не перекрывается и заглушку не нужно читать поверх рисунка. */
+    .map-stub,
+    .tall .map-stub {
+      display: block;
+      min-height: 0;
+    }
+
+    .map-art {
+      height: 220px;
+    }
+
+    .map-overlay {
+      padding: 1.25rem;
+      background: var(--color-paper);
+      justify-content: flex-start;
+      gap: 0.625rem;
+      border-top: 1px solid var(--color-line);
+    }
+
+    .map-stub-text {
+      font-size: 0.8125rem;
+    }
   }
 
   @media (min-width: 768px) {
     .map-overlay {
-      padding: 2rem;
-      max-width: 34rem;
+      padding: 2rem 2.25rem;
     }
   }
 
@@ -198,7 +229,7 @@
     font-size: 0.8125rem;
     line-height: 1.55;
     color: var(--color-muted);
-    max-width: 40ch;
+    max-width: 44ch;
   }
 
   .map-actions {
