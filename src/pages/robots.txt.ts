@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
+import { env } from '../lib/env';
 
 export const prerender = false;
 
 export const GET: APIRoute = async ({ url }) => {
-  const origin = (import.meta.env.SITE_URL ?? url.origin).replace(/\/$/, '');
+  const origin = (env('SITE_URL') ?? url.origin).replace(/\/$/, '');
 
   const body = `User-agent: *
 Disallow: /admin

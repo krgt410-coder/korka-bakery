@@ -1,28 +1,23 @@
-# зависимости и сборка
+# Зависимости и сборка
 node_modules/
 dist/
 .astro/
 .vite/
 
-# секреты
+# Секреты — только на сервере, никогда в репозитории
 .env
 .env.*
 !.env.example
 
-# PocketBase: бинарник и база
+# Данные PocketBase и бинарник
 pocketbase/pb_data/
 pocketbase/pb_migrations/
-pocketbase/pocketbase.exe
 pocketbase/pocketbase
+pocketbase/pocketbase.exe
 
-# системное
+# Служебные файлы
+.playwright-mcp/
 .DS_Store
 Thumbs.db
 *.log
 npm-debug.log*
-
-# артефакты проверки в браузере
-.playwright-mcp/
-
-pocketbase/CHANGELOG.md
-pocketbase/LICENSE.md

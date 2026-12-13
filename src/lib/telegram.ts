@@ -4,6 +4,8 @@
  * pocketbase/pb_hooks/telegram_webhook.pb.js.
  */
 
+import { env } from './env';
+
 interface BookingNotification {
   id: string | null;
   name: string;
@@ -20,8 +22,8 @@ function escapeForTelegram(value: string): string {
 }
 
 export async function notifyTelegramBooking(booking: BookingNotification): Promise<boolean> {
-  const token = import.meta.env.TELEGRAM_BOT_TOKEN;
-  const chatId = import.meta.env.TELEGRAM_CHAT_ID;
+  const token = env('TELEGRAM_BOT_TOKEN');
+  const chatId = env('TELEGRAM_CHAT_ID');
 
   if (!token || !chatId) {
     // В разработке переменных нет — это нормально.

@@ -1,0 +1,14 @@
+# Нормализация переводов строк: в репозитории — LF, чтобы Docker и Linux-сервер собирали одинаково.
+* text=auto eol=lf
+
+# Скрипты запуска обязаны остаться с LF даже на Windows.
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.mjs text eol=lf
+
+# Бинарники
+*.exe binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.webp binary

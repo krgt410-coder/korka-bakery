@@ -1,0 +1,56 @@
+# Blueprint для Render.com (https://render.com/docs/blueprint-spec).
+# Один контейнер: Astro SSR + PocketBase рядом, наружу открыт только сайт.
+#
+# Важно про диск: на плане free файловая система эфемерная, pb_data стирается
+# при каждом передеплое. Render автоматически создаёт диск только на платных
+# планах (starter). Поэтому блок disk ниже закомментирован — если нужен
+# постоянный PocketBase, перейдите на starter и раскомментируйте его.
+
+services:
+  - type: web
+    name: korka
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: SITE_URL
+        sync: false # подставьте https://<имя-сервиса>.onrender.com
+      - key: ENABLE_PB
+        value: "1"
+      - key: POCKETBASE_URL
+        value: http://127.0.0.1:8090
+      - key: PB_ADMIN_EMAIL
+        sync: false
+      - key: PB_ADMIN_PASSWORD
+        sync: false
+      - key: PB_SKIP_SEED
+        value: "0"
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+
+    # Постоянное хранилище PocketBase (нужен план starter и выше).
+    # disk:
+    #   name: pocketbase-data
+    #   mountPath: /app/pocketbase/pb_data
+    #   sizeGB: 1

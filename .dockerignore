@@ -1,0 +1,15 @@
+# Зависимости, кэш сборки, секреты, локальная база PocketBase
+node_modules
+dist
+.astro
+.vite
+.env
+.env.*
+!.env.example
+pocketbase/pb_data
+pocketbase/pb_migrations
+pocketbase/pocketbase
+pocketbase/pocketbase.exe
+.playwright-mcp
+.git
+*.log

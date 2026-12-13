@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getEvents, getMenuItems } from '../lib/pocketbase';
+import { env } from '../lib/env';
 
 export const prerender = false;
 
@@ -26,7 +27,7 @@ function escapeXml(value: string): string {
 }
 
 export const GET: APIRoute = async ({ url }) => {
-  const origin = (import.meta.env.SITE_URL ?? url.origin).replace(/\/$/, '');
+  const origin = (env('SITE_URL') ?? url.origin).replace(/\/$/, '');
   const today = new Date().toISOString().slice(0, 10);
 
   let menuPaths: { path: string; priority: string; changefreq: string; lastmod?: string }[] = [];

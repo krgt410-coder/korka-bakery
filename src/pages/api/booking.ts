@@ -10,16 +10,14 @@ import { validateBooking, formatPhone } from '../../lib/validation';
 import { createRecord } from '../../lib/pocketbase';
 import { site } from '../../lib/site';
 import { notifyTelegramBooking } from '../../lib/telegram';
+import { env } from '../../lib/env';
 
 export const prerender = false;
 
 const ALLOWED_ORIGINS = new Set(
-  [
-    import.meta.env.SITE_URL,
-    import.meta.env.PUBLIC_SITE_URL,
-    'http://localhost:4321',
-    'http://127.0.0.1:4321',
-  ].filter(Boolean) as string[],
+  [env('SITE_URL'), env('PUBLIC_SITE_URL'), 'http://localhost:4321', 'http://127.0.0.1:4321'].filter(
+    Boolean,
+  ) as string[],
 );
 
 function json(body: unknown, status = 200): Response {

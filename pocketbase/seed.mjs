@@ -1,16 +1,44 @@
+#!/usr/bin/env node
 /**
  * Наполнение PocketBase контентом пекарни «Корка».
  *
+ * Два источника данных:
+ *   1. pocketbase/pb_seed.json — снимок content.ts (нужен в Docker, где нет исходников);
+ *   2. ../src/lib/content.ts — если запускаете из репозитория.
+ *
  * Запуск (PocketBase уже работает):
  *   node pocketbase/seed.mjs
- *   PB_ADMIN_EMAIL=... PB_ADMIN_PASSWORD=... node pocketbase/seed.mjs
+ *   PB_ADMIN_EMAIL=... PB_ADMIN_PASSWORD=... POCKETBASE_URL=... node pocketbase/seed.mjs
  *
  * Скрипт идемпотентный: записи ищутся по slug и обновляются, а не дублируются.
- * Данные берутся из src/lib/content.ts — единственного источника правды,
- * который одновременно служит офлайн-фолбэком для страниц.
  */
 
-import { menuSeed, eventSeed, reviewSeed } from '../src/lib/content.ts';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const here = dirname(fileURLToPath(import.meta.url));
+
+async function loadContent() {
+  const snapshot = join(here, 'pb_seed.json');
+  if (existsSync(snapshot)) {
+    const data = JSON.parse(readFileSync(snapshot, 'utf8'));
+    return { menu: data.menu, events: data.events, reviews: data.reviews, source: 'pb_seed.json' };
+  }
+
+  // Нет снимка — читаем исходник (Node 22 умеет импортировать TS напрямую).
+  const current = join(here, '..', 'src', 'lib', 'content.ts');
+  if (!existsSync(current)) {
+    throw new Error('Не найден ни pocketbase/pb_seed.json, ни src/lib/content.ts');
+  }
+  const module = await import(current);
+  return {
+    menu: module.menuSeed,
+    events: module.eventSeed,
+    reviews: module.reviewSeed,
+    source: 'src/lib/content.ts',
+  };
+}
 
 const PB_URL = (process.env.POCKETBASE_URL || 'http://127.0.0.1:8090').replace(/\/$/, '');
 const EMAIL = process.env.PB_ADMIN_EMAIL || 'admin@korka.bakery';
@@ -47,10 +75,9 @@ async function authenticate() {
 /** Найти запись по slug или создать новую. */
 async function upsert(token, collection, slug, data) {
   const filter = encodeURIComponent(`slug = "${slug}"`);
-  const existing = await api(
-    `/api/collections/${collection}/records?filter=${filter}&perPage=1`,
-    { token },
-  );
+  const existing = await api(`/api/collections/${collection}/records?filter=${filter}&perPage=1`, {
+    token,
+  });
 
   if (existing.items.length > 0) {
     const id = existing.items[0].id;
@@ -71,13 +98,15 @@ async function upsert(token, collection, slug, data) {
 }
 
 async function main() {
+  const content = await loadContent();
   console.log(`PocketBase: ${PB_URL}`);
+  console.log(`Источник:   ${content.source}`);
   const token = await authenticate();
   console.log(`Авторизация: ${EMAIL}\n`);
 
-  let stats = { created: 0, updated: 0 };
+  const stats = { created: 0, updated: 0 };
 
-  for (const item of menuSeed) {
+  for (const item of content.menu) {
     const result = await upsert(token, 'menu_items', item.slug, {
       title: item.title,
       category: item.category,
@@ -96,10 +125,10 @@ async function main() {
       available: item.available,
     });
     stats[result] += 1;
-    console.log(`  меню  ${result.padEnd(8)} ${item.slug}`);
+    console.log(`  меню   ${result.padEnd(8)} ${item.slug}`);
   }
 
-  for (const event of eventSeed) {
+  for (const event of content.events) {
     const result = await upsert(token, 'events', event.slug, {
       title: event.title,
       subtitle: event.subtitle,
@@ -110,12 +139,12 @@ async function main() {
       seats: event.seats ?? 0,
     });
     stats[result] += 1;
-    console.log(`  афиша ${result.padEnd(8)} ${event.slug}`);
+    console.log(`  афиша  ${result.padEnd(8)} ${event.slug}`);
   }
 
   // Отзывы не имеют slug — сверяем по автору и тексту.
   const reviews = await api('/api/collections/reviews/records?perPage=200', { token });
-  for (const review of reviewSeed) {
+  for (const review of content.reviews) {
     const exists = reviews.items.some(
       (record) => record.author === review.author && record.text === review.text,
     );

@@ -6,8 +6,10 @@
  */
 
 import { menuSeed, eventSeed, reviewSeed, type MenuItem, type EventItem, type Review } from './content';
+import { env } from './env';
 
-const PB_URL = (import.meta.env.POCKETBASE_URL || 'http://127.0.0.1:8090').replace(/\/+$/, '');
+// Читаем в рантайме: в Docker/Render сборка и запуск разнесены (см. src/lib/env.ts).
+const PB_URL = (env('POCKETBASE_URL') || 'http://127.0.0.1:8090').replace(/\/+$/, '');
 const TIMEOUT_MS = 2500;
 
 export type { MenuItem, EventItem, Review };
