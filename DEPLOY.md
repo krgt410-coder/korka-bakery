@@ -1,4 +1,4 @@
-# Развёртывание и передача проекта
+﻿# Развёртывание и передача проекта
 
 Инструкция для владельца и того, кто будет выкладывать сайт на сервер.
 Требования законодательства РФ и правила безопасности — в `AGENTS.md`.
@@ -37,14 +37,14 @@ sudo apt update && sudo apt install -y caddy
 ## 3. Сборка
 
 ```bash
-git clone <репозиторий> /srv/poluden && cd /srv/poluden
+git clone <репозиторий> /srv/korka && cd /srv/korka
 cp .env.example .env
 nano .env                      # заполнить значения, см. п. 4
 npm ci
 npm run build                  # результат в dist/
 ```
 
-Запуск Node-сервера (systemd, `/etc/systemd/system/poluden.service`):
+Запуск Node-сервера (systemd, `/etc/systemd/system/korka.service`):
 
 ```ini
 [Unit]
@@ -53,8 +53,8 @@ After=network.target
 
 [Service]
 Type=simple
-WorkingDirectory=/srv/poluden
-EnvironmentFile=/srv/poluden/.env
+WorkingDirectory=/srv/korka
+EnvironmentFile=/srv/korka/.env
 ExecStart=/usr/bin/node ./dist/server/entry.mjs
 Restart=always
 RestartSec=5
@@ -65,7 +65,7 @@ WantedBy=multi-user.target
 ```
 
 ```bash
-sudo systemctl daemon-reload && sudo systemctl enable --now poluden
+sudo systemctl daemon-reload && sudo systemctl enable --now korka
 ```
 
 Порт по умолчанию — 4321 (`HOST=127.0.0.1 PORT=4321` можно добавить в `.env`).
@@ -74,7 +74,7 @@ sudo systemctl daemon-reload && sudo systemctl enable --now poluden
 
 | Переменная | Назначение |
 |---|---|
-| `SITE_URL` | Публичный адрес, например `https://poluden.ru` (без слэша) |
+| `SITE_URL` | Публичный адрес, например `https://korka.bakery` (без слэша) |
 | `PUBLIC_SITE_URL` | То же значение, доступно клиенту |
 | `POCKETBASE_URL` | Обычно `http://127.0.0.1:8090` |
 | `POCKETBASE_ADMIN_EMAIL/PASSWORD` | Суперпользователь PocketBase |
@@ -90,9 +90,9 @@ sudo systemctl daemon-reload && sudo systemctl enable --now poluden
 ## 5. PocketBase
 
 ```bash
-cd /srv/poluden/pocketbase
+cd /srv/korka/pocketbase
 # бинарник скачать с https://github.com/pocketbase/pocketbase/releases (linux_amd64)
-./pocketbase superuser upsert admin@poluden.ru '<пароль>'
+./pocketbase superuser upsert admin@korka.bakery '<пароль>'
 ```
 
 Импорт схемы (один раз, после первого старта):
@@ -101,7 +101,7 @@ cd /srv/poluden/pocketbase
 ./pocketbase serve --http=127.0.0.1:8090 &
 TOKEN=$(curl -s -X POST http://127.0.0.1:8090/api/collections/_superusers/auth-with-password \
   -H 'Content-Type: application/json' \
-  -d '{"identity":"admin@poluden.ru","password":"<пароль>"}' | jq -r .token)
+  -d '{"identity":"admin@korka.bakery","password":"<пароль>"}' | jq -r .token)
 
 curl -s -X PUT http://127.0.0.1:8090/api/collections/import \
   -H "Authorization: $TOKEN" -H 'Content-Type: application/json' \
@@ -112,13 +112,13 @@ curl -s -X PUT http://127.0.0.1:8090/api/collections/import \
 регистрируется сам, если заданы `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`
 и `SITE_URL`.
 
-Тот же systemd-подход, что и для сайта (`ExecStart=/srv/poluden/pocketbase/pocketbase serve --http=127.0.0.1:8090`).
+Тот же systemd-подход, что и для сайта (`ExecStart=/srv/korka/pocketbase/pocketbase serve --http=127.0.0.1:8090`).
 
 ### Резервные копии
 
 ```bash
 # ежедневно в 03:00
-0 3 * * * tar czf /var/backups/pb-$(date +\%F).tar.gz -C /srv/poluden pocketbase/pb_data
+0 3 * * * tar czf /var/backups/pb-$(date +\%F).tar.gz -C /srv/korka pocketbase/pb_data
 ```
 Копии хранить не на том же сервере (например, в S3-совместимом хранилище в РФ).
 
@@ -127,7 +127,7 @@ curl -s -X PUT http://127.0.0.1:8090/api/collections/import \
 `/etc/caddy/Caddyfile`:
 
 ```caddy
-poluden.ru {
+korka.bakery {
     encode zstd gzip
 
     # Админка PocketBase: только свои IP + Basic Auth + запрет индексации
@@ -192,11 +192,11 @@ Caddy сам получает и продлевает сертификат, а H
 ## 9. Обновление сайта
 
 ```bash
-cd /srv/poluden
+cd /srv/korka
 git pull
 npm ci
 npm run build
-sudo systemctl restart poluden
+sudo systemctl restart korka
 ```
 
 Схему PocketBase при изменении полей импортировать повторно тем же запросом

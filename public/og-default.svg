@@ -15,11 +15,19 @@
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect width="1200" height="630" fill="url(#grain)"/>
   <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#E3DACD" stroke-width="1"/>
-  <text x="88" y="150" font-family="Georgia, serif" font-size="26" letter-spacing="8" fill="#6B625B">ГАСТРОПРОЕКТ НА ПОКРОВКЕ</text>
-  <text x="88" y="330" font-family="Georgia, serif" font-size="150" fill="#231F1D">Полдень</text>
-  <path d="M88 380h420" stroke="#C85A32" stroke-width="3"/>
-  <text x="88" y="450" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#6B625B">Кофе с семи утра. Кухня с полудня.</text>
-  <circle cx="980" cy="470" r="110" fill="none" stroke="#E3DACD" stroke-width="1"/>
-  <circle cx="980" cy="470" r="78" fill="none" stroke="#C85A32" stroke-width="1.5"/>
-  <circle cx="980" cy="470" r="40" fill="#F2ECE1" stroke="#E3DACD" stroke-width="1"/>
+
+  <text x="88" y="140" font-family="Georgia, serif" font-size="24" letter-spacing="7" fill="#6B625B">РЕМЕСЛЕННАЯ ПЕКАРНЯ · АРТПЛЕЙ</text>
+  <text x="88" y="318" font-family="Georgia, serif" font-size="150" fill="#231F1D">Корка</text>
+  <path d="M88 372h360" stroke="#C85A32" stroke-width="3"/>
+  <text x="88" y="432" font-family="Helvetica, Arial, sans-serif" font-size="31" fill="#6B625B">Хлеб на закваске с семи утра.</text>
+  <text x="88" y="478" font-family="Helvetica, Arial, sans-serif" font-size="31" fill="#6B625B">Вторая партия — к трём.</text>
+  <text x="88" y="548" font-family="Helvetica, Arial, sans-serif" font-size="21" letter-spacing="1" fill="#8A8078">Нижняя Сыромятническая, 10с9 · korka.bakery</text>
+
+  <!-- Буханка: дуга корки и надрезы -->
+  <g transform="translate(940 400)" fill="none" stroke="#C85A32" stroke-linecap="round">
+    <path d="M-108 34c0-62 48-112 108-112S108-28 108 34" stroke-width="2.5" opacity="0.85"/>
+    <path d="M-134 34h268" stroke="#231F1D" stroke-width="1.5" opacity="0.28"/>
+    <path d="M-62-30-84 34M-6-46l-22 80M50-30 28 34" stroke-width="2" opacity="0.55"/>
+  </g>
+  <circle cx="1010" cy="180" r="92" fill="none" stroke="#E3DACD" stroke-width="1"/>
 </svg>

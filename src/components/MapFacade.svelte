@@ -45,7 +45,7 @@
   {:else}
     <div class="map-stub">
       <!-- Кастомная SVG-схема: улицы, квартал, точка входа. Без внешних запросов. -->
-      <svg class="map-art" viewBox="0 0 640 360" role="img" aria-label="Схема расположения: Покровка, 14, стр. 1">
+      <svg class="map-art" viewBox="0 0 640 360" role="img" aria-label="Схема расположения: Артплей, Нижняя Сыромятническая, 10, стр. 9">
         <rect width="640" height="360" fill="#F2ECE1" />
         <g stroke="#E3DACD" stroke-width="1.5">
           <path d="M0 120 H640" />
@@ -62,28 +62,28 @@
           <path d="M30 120 H610" />
           <path d="M30 250 H610" />
         </g>
-        <text x="24" y="108" font-family="Inter, sans-serif" font-size="11" fill="#6B625B" letter-spacing="2">ПОКРОВКА</text>
-        <text x="616" y="108" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#6B625B" letter-spacing="2">ПОТАПОВСКИЙ ПЕР.</text>
+        <text x="24" y="108" font-family="Inter, sans-serif" font-size="11" fill="#6B625B" letter-spacing="2">НИЖН. СЫРОМЯТНИЧЕСКАЯ</text>
+        <text x="616" y="108" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#6B625B" letter-spacing="2">СЫРОМЯТНИЧЕСКАЯ НАБ.</text>
 
         <g>
           <circle cx="360" cy="196" r="26" fill="#C85A32" opacity="0.12" />
           <circle cx="360" cy="196" r="7" fill="#C85A32" />
           <circle cx="360" cy="196" r="2.5" fill="#FAF7F2" />
         </g>
-        <text x="376" y="192" font-family="Inter, sans-serif" font-size="12" fill="#231F1D" font-weight="600">Полдень</text>
-        <text x="376" y="208" font-family="Inter, sans-serif" font-size="10" fill="#6B625B">Покровка, 14, стр. 1</text>
-        <text x="376" y="223" font-family="Inter, sans-serif" font-size="10" fill="#6B625B">вход со двора</text>
+        <text x="376" y="192" font-family="Inter, sans-serif" font-size="12" fill="#231F1D" font-weight="600">Корка</text>
+        <text x="376" y="208" font-family="Inter, sans-serif" font-size="10" fill="#6B625B">10, стр. 9 · цех 9</text>
+        <text x="376" y="223" font-family="Inter, sans-serif" font-size="10" fill="#6B625B">вход с набережной</text>
 
         <g transform="translate(24 280)">
           <rect x="0" y="0" width="148" height="56" fill="#FAF7F2" stroke="#E3DACD" />
           <text x="12" y="20" font-family="Inter, sans-serif" font-size="9" fill="#6B625B" letter-spacing="1.5">ПАРКОВКА</text>
-          <text x="12" y="38" font-family="Inter, sans-serif" font-size="11" fill="#231F1D">4 места во дворе</text>
-          <text x="12" y="50" font-family="Inter, sans-serif" font-size="9" fill="#6B625B">+ 4 на улице после 19:00</text>
+          <text x="12" y="38" font-family="Inter, sans-serif" font-size="11" fill="#231F1D">4 места за корпусом</text>
+          <text x="12" y="50" font-family="Inter, sans-serif" font-size="9" fill="#6B625B">+ 4 на набережной после 19:00</text>
         </g>
       </svg>
 
       <div class="map-overlay">
-        <p class="map-stub-title">Покровка, 14, стр. 1</p>
+        <p class="map-stub-title">Артплей, 10с9</p>
         <p class="map-stub-text">
           Карта Яндекса подключится после клика — IP-адрес не передаётся, пока вы не
           согласитесь. Это ускоряет загрузку страницы.

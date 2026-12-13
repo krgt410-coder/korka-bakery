@@ -31,27 +31,27 @@ function formatDay(iso: string | null): { day: string; month: string } {
 ---
 
 <BaseLayout
-  title="Полдень — кофейня и кухня на Покровке"
-  description="Кофейня и кухня на Покровке: зерно собственной обжарки, выпечка с утра, горячее с полудня. Бронь стола без предоплаты."
+  title="Корка — ремесленная пекарня и кофейня в Артплее"
+  description="Пекарня и кофейня на Нижней Сыромятнической: хлеб на закваске с семи утра, выпечка второй волны к трём, зерно собственной обжарки. Бронь стола без предоплаты."
   transparentHeader={false}
 >
   <!-- ═══ HERO: асимметричная журнальная сетка ═══ -->
   <section class="hero">
     <div class="hero-grid">
       <div class="hero-lead">
-        <p class="hero-eyebrow rise">Москва · Покровка, 14</p>
+        <p class="hero-eyebrow rise">Москва · Артплей, 10с9</p>
 
         <h1 class="hero-title rise">
-          Завтрак<br />
-          заканчивается<br />
-          <em>в полдень</em>
+          Хлеб выходит<br />
+          из печи<br />
+          <em>в семь утра</em>
         </h1>
 
         <div class="hero-lede rise rise-2">
           <p>
-            Кофе начинаем варить в семь утра. К полудню — горячее, к трём —
-            выпечка второй волны. Меню меняется вместе с сезоном, а не с
-            маркетинговым планом.
+            Первая партия — к открытию, вторая к трём. Пока буханки остывают на
+            решётке, варим кофе и растапливаем масло. Когда хлеб заканчивается,
+            заканчивается и день — так честнее, чем печь его ночью из заморозки.
           </p>
           <div class="hero-actions">
             <button type="button" class="btn btn-primary" data-booking-open>
@@ -74,8 +74,8 @@ function formatDay(iso: string | null): { day: string; month: string } {
         <div class="hero-caption">
           <span class="hero-caption-mark">01</span>
           <p>
-            Зал на сорок мест. Большие окна на Покровку, две обжарки в неделю
-            прямо за стойкой.
+            Зал на сорок мест в цехе Артплея. Подовая печь за стеклом, две
+            обжарки в неделю — по средам и субботам.
           </p>
         </div>
       </div>
@@ -84,7 +84,7 @@ function formatDay(iso: string | null): { day: string; month: string } {
     <div class="hero-meta">
       <div class="meta-item">
         <span class="meta-label">Часы</span>
-        <span class="meta-value">Пн–Чт 08–22 · Пт–Сб 08–00</span>
+        <span class="meta-value">Пн–Пт 07:30–21:00 · Сб–Вс 08:30–22:00</span>
       </div>
       <div class="meta-item">
         <span class="meta-label">Телефон</span>
@@ -104,7 +104,7 @@ function formatDay(iso: string | null): { day: string; month: string } {
         <span class="section-num">02 — О нас</span>
         <h2 id="concept-title" class="concept-title">
           {concepts[0].lead}
-          <em>Так вышло.</em>
+          <em>Потом появилась печь.</em>
         </h2>
       </div>
 
@@ -113,10 +113,10 @@ function formatDay(iso: string | null): { day: string; month: string } {
 
         <blockquote class="pull-quote">
           <p>
-            «Крупу, молоко и овощи возим из трёх областей. Зерно обжариваем
-            сами — по средам и субботам».
+            «Мука приходит с одной мельницы в Тульской области. Если мельница
+            меняет помол — меняется и наш хлеб, и мы об этом говорим».
           </p>
-          <cite>Артём, обжарщик</cite>
+          <cite>Артём, пекарь и обжарщик</cite>
         </blockquote>
 
         <p class="concept-footnote">{concepts[0].footnote}</p>
@@ -127,20 +127,20 @@ function formatDay(iso: string | null): { day: string; month: string } {
 
     <div class="concept-strip">
       <div class="strip-item">
-        <span class="strip-num">03</span>
-        <span class="strip-label">области, откуда привозим продукты</span>
+        <span class="strip-num">3</span>
+        <span class="strip-label">области, откуда привозим муку, молоко и овощи</span>
       </div>
       <div class="strip-item">
         <span class="strip-num">2×</span>
-        <span class="strip-label">обжарки зерна в неделю, у нас же</span>
+        <span class="strip-label">обжарки зерна в неделю, у нас же в зале</span>
       </div>
       <div class="strip-item">
-        <span class="strip-num">18</span>
-        <span class="strip-label">минут — столько варим гречку, не больше</span>
+        <span class="strip-num">78%</span>
+        <span class="strip-label">влажность теста — отсюда крупные поры в мякише</span>
       </div>
       <div class="strip-item">
-        <span class="strip-num">40</span>
-        <span class="strip-label">мест в зале, двенадцать — у окна</span>
+        <span class="strip-num">60</span>
+        <span class="strip-label">буханок выходит из печи за день, не больше</span>
       </div>
     </div>
   </section>
@@ -243,16 +243,16 @@ function formatDay(iso: string | null): { day: string; month: string } {
     <div class="map-head">
       <span class="section-num">06 — Как найти</span>
       <h2 id="map-title" class="map-title">
-        Покровка, 14, стр. 1<br />
-        <em>вход со двора</em>
+        Артплей, 10с9<br />
+        <em>вход с набережной</em>
       </h2>
       <p class="map-note">
-        Пять минут от Китай-города. Парковка — во дворе, четыре места;
-        ещё столько же на улице после 19:00.
+        Семь минут от Курской. Парковка — за корпусом, четыре места;
+        ещё столько же на набережной после 19:00.
       </p>
     </div>
 
-    <MapFacade client:visible title="Карта: Покровка, 14" />
+    <MapFacade client:visible title="Карта: Артплей, 10с9" />
   </section>
 </BaseLayout>
 

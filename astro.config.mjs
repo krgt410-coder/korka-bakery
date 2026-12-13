@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // SSR-режим: страницы и API-роуты рендерятся на сервере (см. AGENTS.md, п.1).
 export default defineConfig({
-  site: import.meta.env.SITE_URL ?? 'https://poluden.example',
+  site: import.meta.env.SITE_URL ?? 'https://korka.bakery',
   output: 'server',
   adapter: node({ mode: 'standalone' }),
   integrations: [svelte()],

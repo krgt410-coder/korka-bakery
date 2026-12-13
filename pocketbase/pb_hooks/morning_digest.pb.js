@@ -127,7 +127,7 @@ function sendDigest(text) {
 
   try {
     const message = new MailerMessage({
-      from: { address: $os.getenv('SMTP_FROM') || to, name: 'Полдень' },
+      from: { address: $os.getenv('SMTP_FROM') || to, name: 'Корка' },
       to: [{ address: to }],
       subject: `Утренняя сводка — ${new Date().toISOString().slice(0, 10)}`,
       text: text,

@@ -1,5 +1,5 @@
 ---
-import { site, legalLinks } from '../lib/site';
+import { site, legalLinks, demoNotice } from '../lib/site';
 
 const year = new Date().getFullYear();
 ---
@@ -9,8 +9,8 @@ const year = new Date().getFullYear();
     <div class="footer-brand">
       <p class="footer-mark">{site.name}</p>
       <p class="footer-tagline">
-        Гастропроект на Покровке. Кофе с семи утра, кухня с полудня,
-        выпечка — пока не закончится.
+        Пекарня и кофейня в Артплее. Хлеб с семи утра, выпечка — пока не
+        закончится, зерно обжариваем сами.
       </p>
       <button type="button" class="btn btn-primary footer-cta" data-booking-open>
         Забронировать стол
@@ -73,6 +73,7 @@ const year = new Date().getFullYear();
         Сайт использует серверы и базы данных, размещённые на территории Российской Федерации.
         Домен {site.domain} и хостинг оформлены на {site.legalName}.
       </p>
+      <p class="legal-line legal-note demo-note">{demoNotice}</p>
     </div>
     <p class="footer-copy">© {year} {site.legalName}. Все права защищены.</p>
   </div>
@@ -232,6 +233,14 @@ const year = new Date().getFullYear();
   .legal-note {
     margin-top: 0.375rem;
     max-width: 80ch;
+  }
+
+  .demo-note {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--color-line);
+    max-width: 90ch;
+    color: var(--color-muted);
   }
 
   .footer-copy {

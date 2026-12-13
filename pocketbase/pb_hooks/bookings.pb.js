@@ -8,7 +8,7 @@
  */
 
 const ADMIN_EMAIL = () => $os.getenv('ADMIN_EMAIL') || $os.getenv('SMTP_FROM') || '';
-const SITE_NAME = 'Полдень';
+const SITE_NAME = 'Корка';
 
 function safe(fn, label) {
   return function (event) {

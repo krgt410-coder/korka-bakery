@@ -1,5 +1,5 @@
 {
-  "_comment": "Схема PocketBase для gastrocafe «Полдень». Импорт в админке: Settings → Import collections. Формат совместим с PocketBase 0.23+. Поля оплаты (payment_status, payment_url, yookassa_payment_id, prepayment_amount) — резерв под ЮKassa, шлюз не подключён (AGENTS.md, п.1).",
+  "_comment": "Схема PocketBase для пекарни «Корка». Импорт в админке: Settings → Import collections. Формат совместим с PocketBase 0.23+. Поля оплаты (payment_status, payment_url, yookassa_payment_id, prepayment_amount) — резерв под ЮKassa, шлюз не подключён (AGENTS.md, п.1).",
   "collections": [
     {
       "id": "col_menu_items",

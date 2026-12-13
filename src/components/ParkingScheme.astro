@@ -1,4 +1,4 @@
----
+﻿---
 /**
  * Кастомная SVG-схема подъезда и парковки.
  * Рисуется кодом: никаких внешних карт и лишних запросов.
@@ -7,53 +7,54 @@ const { compact = false } = Astro.props;
 ---
 
 <figure class:list={['parking', compact && 'parking-compact']}>
-  <svg
-    viewBox="0 0 720 380"
-    role="img"
-    aria-labelledby="parking-title parking-desc"
-    class="parking-art"
-  >
+  <div class="parking-scroll parking-wide">
+    <svg
+      viewBox="0 0 720 380"
+      role="img"
+      aria-labelledby="parking-title parking-desc"
+      class="parking-art"
+    >
     <title id="parking-title">Схема подъезда и парковки</title>
     <desc id="parking-desc">
-      Покровка, 14, строение 1. Въезд во двор с Покровки через арку. Четыре
-      парковочных места во дворе, ещё четыре на улице после 19:00. Вход в
-      кофейню со двора, слева от арки.
+      Артплей, Нижняя Сыромятническая, 10, строение 9. Заезд на машине с Нижней
+      Сыромятнической, парковка за корпусом. Вход в пекарню — с набережной, цех 9.
+      Четыре места днём, ещё четыре на набережной после 19:00.
     </desc>
 
     <rect width="720" height="380" fill="#F2ECE1" />
 
-    <!-- Улица Покровка -->
+    <!-- Нижняя Сыромятническая -->
     <rect x="0" y="36" width="720" height="86" fill="#EAE2D3" />
     <line x1="0" y1="79" x2="720" y2="79" stroke="#C9BEA9" stroke-width="1" stroke-dasharray="10 12" />
-    <text x="24" y="26" font-family="Inter, sans-serif" font-size="11" letter-spacing="2.4" fill="#6B625B">УЛ. ПОКРОВКА</text>
+    <text x="24" y="26" font-family="Inter, sans-serif" font-size="18" letter-spacing="1.6" fill="#6B625B">НИЖН. СЫРОМЯТНИЧЕСКАЯ</text>
 
     <!-- Тротуар -->
     <rect x="0" y="122" width="720" height="14" fill="#E3DACD" opacity="0.7" />
 
-    <!-- Двор -->
+    <!-- Двор корпусов -->
     <rect x="40" y="136" width="640" height="208" fill="#FAF7F2" stroke="#E3DACD" />
-    <text x="60" y="162" font-family="Inter, sans-serif" font-size="10" letter-spacing="2" fill="#6B625B">ДВОР</text>
+    <text x="60" y="162" font-family="Inter, sans-serif" font-size="15" letter-spacing="1.5" fill="#6B625B">АРТПЛЕЙ</text>
 
-    <!-- Арка (въезд) -->
+    <!-- Заезд -->
     <rect x="300" y="122" width="84" height="14" fill="#FAF7F2" stroke="#C85A32" stroke-width="1.4" />
     <path d="M320 136 v-12 M364 136 v-12" stroke="#C85A32" stroke-width="1" />
-    <text x="392" y="158" font-family="Inter, sans-serif" font-size="10" fill="#C85A32">арка — въезд во двор</text>
+    <text x="392" y="158" font-family="Inter, sans-serif" font-size="14" fill="#C85A32">заезд с улицы</text>
 
-    <!-- Здание -->
+    <!-- Корпус 9 -->
     <rect x="72" y="186" width="240" height="132" fill="#E8DECB" stroke="#D8CBB4" />
-    <text x="92" y="212" font-family="Inter, sans-serif" font-size="12" fill="#231F1D" font-weight="600">ПОЛДЕНЬ</text>
-    <text x="92" y="228" font-family="Inter, sans-serif" font-size="10" fill="#6B625B">Покровка, 14, стр. 1</text>
+    <text x="92" y="212" font-family="Inter, sans-serif" font-size="17" fill="#231F1D" font-weight="600">КОРКА</text>
+    <text x="92" y="228" font-family="Inter, sans-serif" font-size="13" fill="#6B625B">10, стр. 9 · цех 9</text>
     <rect x="92" y="244" width="46" height="58" fill="#FAF7F2" stroke="#C85A32" stroke-width="1.2" />
-    <text x="96" y="318" font-family="Inter, sans-serif" font-size="9" fill="#C85A32">вход</text>
+    <text x="96" y="318" font-family="Inter, sans-serif" font-size="12" fill="#C85A32">вход</text>
     <g fill="#D8CBB4">
       <rect x="160" y="248" width="30" height="22" />
       <rect x="204" y="248" width="30" height="22" />
       <rect x="248" y="248" width="30" height="22" />
     </g>
 
-    <!-- Парковка во дворе -->
+    <!-- Парковка за корпусом -->
     <g>
-      <text x="430" y="180" font-family="Inter, sans-serif" font-size="10" letter-spacing="2" fill="#6B625B">ПАРКОВКА, 4 МЕСТА</text>
+      <text x="430" y="180" font-family="Inter, sans-serif" font-size="14" letter-spacing="1.2" fill="#6B625B">ПАРКОВКА ЗА КОРПУСОМ</text>
       <g stroke="#C9BEA9" stroke-width="1" fill="#FAF7F2">
         <rect x="430" y="192" width="52" height="80" />
         <rect x="486" y="192" width="52" height="80" />
@@ -68,9 +69,9 @@ const { compact = false } = Astro.props;
       </g>
     </g>
 
-    <!-- Уличные места -->
+    <!-- Набережная -->
     <g>
-      <text x="410" y="330" font-family="Inter, sans-serif" font-size="9" fill="#6B625B">ещё 4 места на улице после 19:00</text>
+      <text x="404" y="332" font-family="Inter, sans-serif" font-size="12" fill="#6B625B">набережная: ещё 4 после 19:00</text>
       <g stroke="#C9BEA9" stroke-width="1" stroke-dasharray="4 4" fill="none">
         <rect x="412" y="294" width="40" height="22" />
         <rect x="456" y="294" width="40" height="22" />
@@ -79,17 +80,86 @@ const { compact = false } = Astro.props;
       </g>
     </g>
 
-    <!-- Стрелка въезда -->
+    <!-- Стрелка заезда -->
     <g stroke="#C85A32" stroke-width="1.4" fill="none">
       <path d="M342 70 v40" />
       <path d="m336 104 6 8 6-8" />
     </g>
   </svg>
+  </div>
+
+  <!-- Мобильная раскладка: та же схема, но вертикально и крупнее. -->
+  <div class="parking-scroll parking-mobile">
+    <svg
+      viewBox="0 0 360 470"
+      role="img"
+      aria-labelledby="parking-title-m parking-desc-m"
+      class="parking-art"
+    >
+      <title id="parking-title-m">Схема подъезда и парковки</title>
+      <desc id="parking-desc-m">
+        Заезд на машине с Нижней Сыромятнической. Корпус 9 — вход в пекарню с
+        набережной. Парковка за корпусом: четыре места днём, ещё четыре на
+        набережной после 19:00.
+      </desc>
+
+      <rect width="360" height="470" fill="#F2ECE1" />
+
+      <rect x="0" y="34" width="360" height="72" fill="#EAE2D3" />
+      <line x1="0" y1="70" x2="360" y2="70" stroke="#C9BEA9" stroke-width="1" stroke-dasharray="8 10" />
+      <text x="18" y="24" font-family="Inter, sans-serif" font-size="13" letter-spacing="1" fill="#6B625B">НИЖН. СЫРОМЯТНИЧЕСКАЯ</text>
+
+      <rect x="0" y="106" width="360" height="10" fill="#E3DACD" opacity="0.7" />
+
+      <rect x="16" y="130" width="328" height="188" fill="#FAF7F2" stroke="#E3DACD" />
+      <text x="32" y="154" font-family="Inter, sans-serif" font-size="12" letter-spacing="1.4" fill="#6B625B">АРТПЛЕЙ</text>
+
+      <rect x="150" y="106" width="60" height="10" fill="#FAF7F2" stroke="#C85A32" stroke-width="1.4" />
+      <text x="220" y="152" font-family="Inter, sans-serif" font-size="12" fill="#C85A32">заезд</text>
+      <path d="M180 44 v48" stroke="#C85A32" stroke-width="1.4" />
+      <path d="m174 86 6 8 6-8" fill="none" stroke="#C85A32" stroke-width="1.4" />
+
+      <rect x="34" y="176" width="140" height="118" fill="#E8DECB" stroke="#D8CBB4" />
+      <text x="48" y="200" font-family="Inter, sans-serif" font-size="15" fill="#231F1D" font-weight="600">КОРКА</text>
+      <text x="48" y="218" font-family="Inter, sans-serif" font-size="11" fill="#6B625B">10, стр. 9 · цех 9</text>
+      <rect x="48" y="232" width="34" height="42" fill="#FAF7F2" stroke="#C85A32" stroke-width="1.2" />
+      <text x="51" y="288" font-family="Inter, sans-serif" font-size="11" fill="#C85A32">вход</text>
+      <g fill="#D8CBB4">
+        <rect x="100" y="236" width="24" height="18" />
+        <rect x="132" y="236" width="24" height="18" />
+      </g>
+
+      <text x="192" y="196" font-family="Inter, sans-serif" font-size="11" letter-spacing="1" fill="#6B625B">ПАРКОВКА</text>
+      <text x="192" y="212" font-family="Inter, sans-serif" font-size="11" fill="#6B625B">за корпусом</text>
+      <g stroke="#C9BEA9" stroke-width="1" fill="#FAF7F2">
+        <rect x="192" y="222" width="34" height="52" />
+        <rect x="230" y="222" width="34" height="52" />
+        <rect x="268" y="222" width="34" height="52" />
+        <rect x="306" y="222" width="24" height="52" />
+      </g>
+      <g fill="#C9BEA9">
+        <rect x="202" y="236" width="14" height="26" rx="3" />
+        <rect x="240" y="236" width="14" height="26" rx="3" />
+        <rect x="278" y="236" width="14" height="26" rx="3" />
+        <rect x="311" y="236" width="14" height="26" rx="3" />
+      </g>
+
+      <text x="34" y="352" font-family="Inter, sans-serif" font-size="11" letter-spacing="1" fill="#6B625B">НАБЕРЕЖНАЯ, ПОСЛЕ 19:00</text>
+      <g stroke="#C9BEA9" stroke-width="1" stroke-dasharray="4 4" fill="none">
+        <rect x="34" y="364" width="66" height="30" />
+        <rect x="106" y="364" width="66" height="30" />
+        <rect x="178" y="364" width="66" height="30" />
+        <rect x="250" y="364" width="66" height="30" />
+      </g>
+      <text x="34" y="424" font-family="Inter, sans-serif" font-size="11" fill="#C85A32">вход в пекарню — с набережной,</text>
+      <text x="34" y="440" font-family="Inter, sans-serif" font-size="11" fill="#C85A32">тяжёлая дверь, первый этаж</text>
+    </svg>
+  </div>
 
   <figcaption class="parking-caption">
-    Въезд во двор — через арку с Покровки, сразу за домом 14. Вход в кофейню —
-    со двора, слева от арки. Вечером после 19:00 на улице освобождаются ещё
-    четыре места.
+    На машине заезжайте с Нижней Сыромятнической — парковка за корпусом, четыре
+    места днём. Вход в пекарню с набережной: тяжёлая дверь, цех 9, первый этаж.
+    Вечером после 19:00 на набережной освобождаются ещё четыре места.
   </figcaption>
 </figure>
 
@@ -97,12 +167,32 @@ const { compact = false } = Astro.props;
   .parking {
     border: 1px solid var(--color-line);
     background: var(--color-kraft);
+    min-width: 0;
+  }
+
+  .parking-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .parking-art {
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  .parking-mobile {
+    display: none;
+  }
+
+  @media (max-width: 47.9375rem) {
+    .parking-scroll.parking-wide {
+      display: none;
+    }
+
+    .parking-mobile {
+      display: block;
+    }
   }
 
   .parking-caption {

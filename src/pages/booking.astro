@@ -7,16 +7,16 @@ import { site } from '../lib/site';
 ---
 
 <BaseLayout
-  title="Бронирование стола — Полдень"
-  description="Забронировать стол в «Полдне» на Покровке: завтраки, ужины, банкеты. Подтверждаем звонком в течение рабочего дня."
+  title="Бронирование стола — Корка"
+  description="Забронировать стол в пекарне «Корка» в Артплее: завтраки, кофе, мастерские. Подтверждаем звонком в течение рабочего дня."
 >
   <section class="booking-page">
     <div class="booking-intro">
       <p class="eyebrow rise">Бронирование</p>
-      <h1 class="booking-title rise">Стол <em>на ваш вечер</em></h1>
+      <h1 class="booking-title rise">Стол <em>у печи</em></h1>
       <p class="booking-lede rise rise-2">
-        Оставьте заявку — перезвоним и подтвердим. На 6+ гостей и банкеты
-        лучше писать за три дня: соберём стол и предупредим кухню.
+        Оставьте заявку — перезвоним и подтвердим. На 6+ гостей и мастерские
+        лучше писать за три дня: поставим стол у окна и предупредим пекаря.
       </p>
 
       <dl class="booking-facts">
@@ -41,8 +41,8 @@ import { site } from '../lib/site';
       <div class="booking-note">
         <Icon name="pin" size={18} />
         <p>
-          На машине удобнее заезжать с Потаповского переулка — во дворе четыре
-          места. Схема ниже.
+          На машине удобнее заезжать с Нижней Сыромятнической — парковка за
+          корпусом, четыре места. Схема ниже.
         </p>
       </div>
 
@@ -63,6 +63,7 @@ import { site } from '../lib/site';
     margin: 0 auto;
     padding: 2.5rem 1.25rem 5rem;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
   }
 
@@ -106,7 +107,8 @@ import { site } from '../lib/site';
 
   @media (max-width: 30rem) {
     .booking-facts {
-      gap: 1.25rem 1.5rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
     }
   }
 

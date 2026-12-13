@@ -7,17 +7,17 @@ import { site } from '../lib/site';
 ---
 
 <BaseLayout
-  title="Контакты — Полдень"
-  description={`«Полдень» на Покровке: ${site.actualAddress}. Телефон ${site.phone}, часы работы, схема проезда и парковка.`}
+  title="Контакты — Корка"
+  description={`«Корка» в Артплее: ${site.actualAddress}. Телефон ${site.phone}, часы работы, схема проезда и парковка.`}
 >
   <header class="contacts-head">
     <div class="contacts-title-wrap">
       <p class="eyebrow rise">Контакты</p>
-      <h1 class="contacts-title rise">Покровка, <em>двор с аркой</em></h1>
+      <h1 class="contacts-title rise">Артплей, <em>вход с набережной</em></h1>
     </div>
     <p class="contacts-lede rise rise-2">
-      Мы во дворе, вход — через арку между домом 14 и 16. Если потерялись,
-      звоните: выйдем встретить.
+      Мы в цехе 9, первый этаж, вход с набережной. Если дверь кажется
+      запертой — толкните сильнее, она тяжёлая. Или позвоните: выйдем встретить.
     </p>
   </header>
 
@@ -49,7 +49,7 @@ import { site } from '../lib/site';
             <li><span>{row.days}</span><span>{row.time}</span></li>
           ))}
         </ul>
-        <p class="hours-note">Последний заказ — за 45 минут до закрытия. Кухня закрывается раньше зала.</p>
+        <p class="hours-note">Хлеб выпекаем двумя партиями: к 07:30 и к 15:00. Кофе и выпечка — до закрытия.</p>
       </div>
 
       <div class="how-to">
@@ -57,11 +57,11 @@ import { site } from '../lib/site';
         <ul class="how-list">
           <li>
             <span class="how-mark"><Icon name="pin" size={16} /></span>
-            <p><strong>Пешком.</strong> 7 минут от м. «Китай-город» (выход 4), 9 минут от «Чистых прудов». Арка во дворе между домами 14 и 16 по Покровке.</p>
+            <p><strong>Пешком.</strong> 7 минут от м. «Курская» (выход к Артплею), 9 минут от «Чкаловской». Вход в цех 9 — с набережной, мимо выставочного зала.</p>
           </li>
           <li>
             <span class="how-mark"><Icon name="map" size={16} /></span>
-            <p><strong>На машине.</strong> Заезд с Потаповского переулка, дальше во двор. Четыре места днём, восемь — после 19:00.</p>
+            <p><strong>На машине.</strong> Заезд с Нижней Сыромятнической, парковка за корпусом. Четыре места днём, ещё четыре на набережной после 19:00.</p>
           </li>
         </ul>
       </div>
@@ -73,7 +73,7 @@ import { site } from '../lib/site';
     </div>
 
     <div class="contacts-map">
-      <MapFacade client:visible title="Полдень на карте" tall />
+      <MapFacade client:visible title="Корка на карте" tall />
       <ParkingScheme />
     </div>
   </section>
