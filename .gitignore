@@ -21,3 +21,5 @@ pocketbase/pocketbase.exe
 Thumbs.db
 *.log
 npm-debug.log*
+pocketbase/CHANGELOG.md
+pocketbase/LICENSE.md
