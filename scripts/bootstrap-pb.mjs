@@ -11,8 +11,8 @@ import { readFileSync } from 'node:fs';
 
 const PB_URL = (process.env.POCKETBASE_URL || 'http://127.0.0.1:8090').replace(/\/$/, '');
 const SCHEMA_PATH = process.env.PB_SCHEMA_PATH || '/app/pocketbase/pb_schema.json';
-const EMAIL = process.env.PB_ADMIN_EMAIL || 'admin@korka.bakery';
-const PASSWORD = process.env.PB_ADMIN_PASSWORD || 'Korka2026!';
+const EMAIL = process.env.PB_ADMIN_EMAIL || '';
+const PASSWORD = process.env.PB_ADMIN_PASSWORD || '';
 const SKIP_SEED = process.env.PB_SKIP_SEED === '1';
 
 const TIMEOUT_MS = 15_000;
@@ -85,6 +85,12 @@ async function importSchema(token) {
 }
 
 async function main() {
+  if (!EMAIL || !PASSWORD) {
+    log('PB_ADMIN_EMAIL/PB_ADMIN_PASSWORD не заданы — схема и демо-контент не загружаются');
+    log('сайт покажет встроенный контент из src/lib/content.ts');
+    return;
+  }
+
   if (!(await waitForPocketBase())) {
     throw new Error(`PocketBase не отвечает на ${PB_URL}/api/health`);
   }

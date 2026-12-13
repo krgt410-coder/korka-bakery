@@ -41,9 +41,15 @@ async function loadContent() {
 }
 
 const PB_URL = (process.env.POCKETBASE_URL || 'http://127.0.0.1:8090').replace(/\/$/, '');
-const EMAIL = process.env.PB_ADMIN_EMAIL || 'admin@korka.bakery';
-const PASSWORD = process.env.PB_ADMIN_PASSWORD || 'Korka2026!';
+const EMAIL = process.env.PB_ADMIN_EMAIL || '';
+const PASSWORD = process.env.PB_ADMIN_PASSWORD || '';
 const PRIVACY_VERSION = '2026-01-01';
+
+if (!EMAIL || !PASSWORD) {
+  console.log('[seed] PB_ADMIN_EMAIL/PB_ADMIN_PASSWORD не заданы — наполнение пропущено.');
+  console.log('[seed] Сайт покажет встроенный демо-контент из src/lib/content.ts.');
+  process.exit(0);
+}
 
 async function api(path, { method = 'GET', token, body } = {}) {
   const response = await fetch(`${PB_URL}${path}`, {

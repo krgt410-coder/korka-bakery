@@ -68,7 +68,7 @@ PocketBase (в отдельном терминале):
 
 ```bash
 cd pocketbase
-./pocketbase superuser upsert admin@korka.bakery 'Korka2026!'
+./pocketbase superuser upsert admin@korka.bakery 'придумайте-пароль-10+'
 ./pocketbase serve --http=127.0.0.1:8090
 ```
 
@@ -76,7 +76,7 @@ cd pocketbase
 
 ```bash
 node scripts/import-schema.mjs   # или вручную: Settings → Import collections
-node pocketbase/seed.mjs
+node pocketbase/seed.mjs         # PB_ADMIN_EMAIL / PB_ADMIN_PASSWORD из .env
 ```
 
 Сайт:
